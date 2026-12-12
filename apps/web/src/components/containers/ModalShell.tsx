@@ -17,6 +17,7 @@ import { paintFor } from '../entity'
 import { useEntitySurface } from '../entity/entitySurfaceContext'
 import { PEEK_POPUP_ATTRIBUTE } from '../entity/peekController'
 import { DialogPartsContext, OverlayRootContext } from './dialogContext'
+import { dialogDefined, kitDialog } from './dialogLoader'
 import { DialogClose, DialogDescription, DialogTitle } from './dialogParts'
 import { TitledBox } from './TitledBox'
 
@@ -118,26 +119,6 @@ const POPUP = {
   outline: 'none',
 } satisfies CSSProperties
 
-/**
- * The kit's dialog (`st-dialog`), loaded as the first shell mounts (closed,
- * mostly, so it is there by the time one opens); a shell renders nothing
- * until it is defined, never a plain box in the page. A failed load is let
- * go, so the next shell to mount or open asks again.
- */
-let loading: Promise<boolean> | undefined
-function loadDialog(): Promise<boolean> {
-  loading ??= import('@srdtown/ui/dialog').then(
-    ({ StDialog }) => StDialog !== undefined,
-    () => {
-      loading = undefined
-      return false
-    }
-  )
-  return loading
-}
-const dialogDefined = (): boolean =>
-  typeof customElements !== 'undefined' && customElements.get('st-dialog') !== undefined
-
 /** An overlay a shell's own content opened in it: a press outside it closes that, not the shell. */
 const OVERLAY_IN_DIALOG = `[role="menu"], [${PEEK_POPUP_ATTRIBUTE}]`
 
@@ -218,12 +199,14 @@ export function ModalShell({
     element.returnFocus = finalFocus?.current ?? undefined
   })
 
-  // Asks as the shell mounts, and again as it opens: a load that failed (a
-  // blip, a chunk a deploy removed) is retried when someone wants the dialog.
+  // The kit's dialog loads as the first shell mounts (closed, mostly, so it is
+  // there by the time one opens); a shell renders nothing until it is
+  // defined, never a plain box in the page. Asks again as it opens: a load
+  // that failed is retried when someone wants the dialog.
   useEffect(() => {
-    if (ready || (open === false && loading !== undefined)) return
+    if (ready || (open === false && kitDialog.asked())) return
     let live = true
-    void loadDialog().then((defined) => {
+    void kitDialog.load().then((defined) => {
       if (live && defined) setReady(true)
     })
     return () => {
