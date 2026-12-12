@@ -1,5 +1,5 @@
 /**
- * SalvageUnion.io's game, as the SrdTown kit reads it (`@srdtown/core`'s `defineGame`).
+ * SalvageUnion.io's game, as the SRD.town kit reads it (`@srdtown/core`'s `defineGame`).
  * `@srdtown/astro` builds `/api/info.json` from it.
  *
  * Books are keyed by `source`, as the data names them, with the edition of each the data cites and

@@ -1,5 +1,5 @@
 /**
- * The one gate registry, run by the SrdTown kit's runner (`@srdtown/gates`):
+ * The one gate registry, run by the SRD.town kit's runner (`@srdtown/gates`):
  * `bun run check` (profile `full`), `bun run check:fast`, lefthook's
  * pre-push (`--profile=pre-push`), CI's static-checks job (`--profile=ci
  * --areas=…`) and the nightly run (`--profile=nightly`) all read this list,
