@@ -109,14 +109,15 @@ describe('Footer', () => {
         expect(end?.contains(screen.getByAltText('Powered by Salvage'))).toBe(true)
       })
 
-      test('maps each area of the Union bar as a named list, and says it is a fan project', () => {
+      // The Union bar names its areas and lists their pages; the foot keeps
+      // to the site's own row, so it never eats a laptop's screen (Jrvs).
+      test('keeps to the site’s own pages, not the Union bar’s map, and says it is a fan project', () => {
         const { container } = render(
           <Footer links={LINKS} poweredBySalvageUrl="/mark.webp" foot={foot} />
         )
-        for (const area of ['Reference', 'Builder', 'Campaigns']) {
-          expect(screen.getByRole('list', { name: area })).not.toBeNull()
-        }
-        expect(container.querySelector('a[href="/roll-tables/"]')).not.toBeNull()
+        expect(screen.queryByRole('list', { name: 'Builder' })).toBeNull()
+        expect(container.querySelector('a[href="/roll-tables/"]')).toBeNull()
+        expect(screen.getAllByRole('navigation')).toHaveLength(1)
         expect(container.querySelector('.su-footer__legal')?.textContent).toContain(
           'SalvageUnion.io is an unofficial fan project, not affiliated with Leyline Press.'
         )

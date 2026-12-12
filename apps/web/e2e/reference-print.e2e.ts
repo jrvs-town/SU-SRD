@@ -23,7 +23,7 @@ test.describe('Reference print', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Chassis' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Forge' })).toBeVisible()
     await expect(page.locator('.su-union-bar')).toBeHidden()
-    // The footer's map and its licence row alike.
+    // The footer's links and its licence row alike.
     for (const row of await page.locator('.su-footer .su-chapter-foot__row').all()) {
       await expect(row).toBeHidden()
     }
@@ -40,7 +40,7 @@ test.describe('Reference print', () => {
     await page.emulateMedia({ media: 'print' })
     await expect(page.getByRole('heading', { level: 1, name: 'Hacker' })).toBeVisible()
     await expect(page.locator('.su-union-bar')).toBeHidden()
-    // The footer's map and its licence row alike.
+    // The footer's links and its licence row alike.
     for (const row of await page.locator('.su-footer .su-chapter-foot__row').all()) {
       await expect(row).toBeHidden()
     }

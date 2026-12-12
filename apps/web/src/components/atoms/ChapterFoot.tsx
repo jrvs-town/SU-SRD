@@ -21,7 +21,7 @@ export type ChapterFootProps = {
    * band's top edge at the row's end, above the site links.
    */
   cite?: ReactNode
-  /** A row over the licence's: the site's map (`Footer`). */
+  /** A row over the licence's: the site's own pages (`Footer`). */
   lead?: ReactNode
   /** The licence, at the row's start. */
   start?: ReactNode
