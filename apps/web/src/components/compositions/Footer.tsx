@@ -1,5 +1,5 @@
-import type { ElementType, ReactNode } from 'react'
-import { createElement, useEffect, useId, useRef } from 'react'
+import type { ElementType } from 'react'
+import { createElement, useEffect, useRef } from 'react'
 import { citeLine } from 'salvageunion-reference'
 import { bookHrefs } from '../../lib/bookHref'
 import { cn } from '../../lib/cn'
@@ -8,10 +8,7 @@ import { compositionsCopy } from '../../messages/components-compositions'
 import { Button } from '../atoms/Button'
 import { ChapterFoot } from '../atoms/ChapterFoot'
 import { CiteLine } from '../atoms/CiteLine'
-import { capsLabel } from '../atoms/capsLabel'
 import { FOCUS_RING } from '../atoms/interaction'
-import type { Area } from '../unionBar/areaNav.model'
-import { AREA_NAV } from '../unionBar/areaNav.model'
 
 /**
  * Footer — where every page of both tools ends, as the Workshop Manual's pages
@@ -25,9 +22,8 @@ import { AREA_NAV } from '../unionBar/areaNav.model'
  *   (ruleset Source 2, E9). It has no ink rule: the band's colour runs edge
  *   to edge. A player-made page (a saved pattern) puts its `credit` there
  *   instead: "Homebrew // Made by alxjrvs".
- * - **Every page** carries the site's map, a column an area of the Union bar
- *   (its links as the bar lists them) and the site's own pages (`links`,
- *   through `LinkComponent`); under it the licence's required legal text
+ * - **Every page** carries the site's own pages (`links`, through
+ *   `LinkComponent`) on one row; under it the licence's required legal text
  *   and, at the row's end, the family's stamps (`Marks`) and the "Powered by
  *   Salvage" mark, reversed to paper on a ground that prints paper.
  */
@@ -67,9 +63,6 @@ type FooterProps = {
 /** The measure when the host passes none: the app's (the SRD passes its page measure). */
 const SITE_MEASURE = '85rem'
 
-/** A column's head: caption caps over its links. */
-const HEAD = cn('su-footer__head', capsLabel({ size: 'caption', tracking: 'caps' }))
-
 /**
  * The licence's required legal text, word for word (Salvage Union Open Game
  * Licence 1.0b, "Required Legal Text": licensees "must include the following
@@ -89,45 +82,12 @@ function Legal() {
 }
 
 /**
- * One column of the map: its area's name over its links, in the band's text.
- * The name is a caption, not a heading: the page's outline (and its section
- * links, `headingAnchors`) ends with the page.
+ * The site's own pages, on one wrapping row over the licence (Jrvs: the foot
+ * must not eat the screen). The Union bar's areas are not mapped here: the
+ * bar names each, its rail lists an area's pages on every page in it, and a
+ * phone reads the same map in its drawer.
  */
-function Column({
-  title,
-  label,
-  children,
-}: {
-  title: string
-  /** A landmark's name: the column is a `nav` (the site's own pages). Without it, a named list. */
-  label?: string
-  children: ReactNode
-}) {
-  const id = useId()
-  const list = (
-    <ul className="su-footer__links" aria-labelledby={label ? undefined : id}>
-      {children}
-    </ul>
-  )
-  return label ? (
-    <nav aria-label={label} className="su-footer__column">
-      <p className={HEAD} aria-hidden="true">
-        {title}
-      </p>
-      {list}
-    </nav>
-  ) : (
-    <div className="su-footer__column">
-      <p className={HEAD} id={id}>
-        {title}
-      </p>
-      {list}
-    </div>
-  )
-}
-
-/** The site's map: the Union bar's areas, then the site's own pages. */
-function Directory({
+function SiteLinks({
   links,
   LinkComponent,
 }: {
@@ -135,23 +95,8 @@ function Directory({
   LinkComponent: ElementType
 }) {
   return (
-    <div className="su-footer__directory su-grid">
-      {(Object.keys(AREA_NAV) as Area[]).map((key) => (
-        // Each column titled as the Union bar's tab is (`AppBar`).
-        <Column
-          key={key}
-          title={key === 'reference' ? compositionsCopy('reference') : AREA_NAV[key].name}
-        >
-          {AREA_NAV[key].links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className={cn('su-footer__link', FOCUS_RING)}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </Column>
-      ))}
-      <Column title={SITE_NAME} label={compositionsCopy('site')}>
+    <nav aria-label={compositionsCopy('site')} className="su-footer__site">
+      <ul className="su-footer__links">
         {links.map((link) => (
           <li key={link.href}>
             <LinkComponent href={link.href} className={cn('su-footer__link', FOCUS_RING)}>
@@ -184,8 +129,8 @@ function Directory({
             <p>{compositionsCopy('installHow')}</p>
           </details>
         </li>
-      </Column>
-    </div>
+      </ul>
+    </nav>
   )
 }
 
@@ -304,7 +249,7 @@ export function Footer({ links, poweredBySalvageUrl, foot, LinkComponent = 'a' }
             </>
           ) : undefined
         }
-        lead={<Directory links={links} LinkComponent={LinkComponent} />}
+        lead={<SiteLinks links={links} LinkComponent={LinkComponent} />}
         start={<Legal />}
         end={<Marks src={poweredBySalvageUrl} />}
       />

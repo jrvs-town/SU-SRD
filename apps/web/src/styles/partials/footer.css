@@ -36,25 +36,17 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* The map (`.su-grid`): four columns on a desk, two on a phone, each
-   column's links one under another. */
-.su-footer__directory {
-  --su-grid-gap: var(--space-24);
-  --su-grid-max: 2;
-  padding-block: var(--space-24) var(--space-12);
+/* The site's own pages (`SiteLinks`): one wrapping row over the licence, so
+   the band stays a few lines tall at every width (Jrvs). */
+.su-footer__site {
   width: 100%;
-}
-
-@media (width >= 48rem) {
-  .su-footer__directory {
-    --su-grid-max: 4;
-  }
 }
 
 /* Its row is a block, not the licence row's two ends; the licence row under
    it starts at a paper hairline. */
 .su-chapter-foot__lead {
   display: block;
+  padding-block: var(--space-8) var(--space-4);
 }
 
 .su-chapter-foot__lead + .su-chapter-foot__row {
@@ -62,13 +54,10 @@
   border-top: var(--bw-hairline) solid var(--color-paper-30);
 }
 
-.su-footer__head {
-  margin: 0 0 var(--space-4);
-}
-
 .su-footer__links {
+  column-gap: var(--space-24);
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
   list-style: none;
   margin: 0;
   padding: 0;
