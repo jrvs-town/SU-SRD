@@ -25,6 +25,9 @@ await import('@srdtown/ui/segmented')
 await import('@srdtown/ui/tab-list')
 await import('@srdtown/ui/tabs')
 await import('@srdtown/ui/popover')
+// `ModalShell` loads the kit's dialog as it mounts and renders once it is
+// defined; here it is defined already, so a shell renders at once.
+await import('@srdtown/ui/dialog')
 // `toast.ts` loads the toaster with its first post, and a new toast region
 // settles before it is posted to; here it is loaded, and posts go in at once.
 await import('@srdtown/ui/toaster')

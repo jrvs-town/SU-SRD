@@ -10,6 +10,7 @@ import { FOCUS_RING } from '../atoms/interaction'
 import { ITEM, ITEM_LABEL, SEPARATOR, TRIGGER, TRIGGER_CAPS } from '../atoms/menuLook'
 import { POPUP_SURFACE } from '../atoms/popupSurface'
 import { SegmentedOption } from '../atoms/Segmented'
+import { useOverlayRoot } from './dialogContext'
 
 /**
  * HeaderMenu — a dropdown menu for the masthead's action slot (`AppBar`'s
@@ -145,6 +146,8 @@ export function HeaderMenu({
   disabled,
   onOpenChange,
 }: HeaderMenuProps) {
+  // In an open modal dialog, the menu opens in it (the page under it is inert).
+  const overlayRoot = useOverlayRoot()
   const filled = sections.filter((section) => section.length > 0)
   const overflow = variant === 'overflow'
   // The button variant is the shared Button's own classes, focus ring included;
@@ -187,8 +190,16 @@ export function HeaderMenu({
           </>
         )}
       </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner side="bottom" align="end" sideOffset={8} style={POSITIONER}>
+      <Menu.Portal container={overlayRoot}>
+        <Menu.Positioner
+          side="bottom"
+          align="end"
+          sideOffset={8}
+          // Inside a dialog it is placed against the viewport, not the dialog,
+          // whose overflow would clip it.
+          positionMethod={overlayRoot ? 'fixed' : 'absolute'}
+          style={POSITIONER}
+        >
           <Menu.Popup style={POPUP}>
             {filled.map((section, index) => (
               <Fragment key={section[0]?.id}>
