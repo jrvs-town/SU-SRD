@@ -1,4 +1,3 @@
-import { Dialog } from '@base-ui/react/dialog'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
 import { useRef, useState } from 'react'
 import { color, font, fontSize, space } from '../../design/tokens'
@@ -6,6 +5,7 @@ import { containersCopy } from '../../messages/components-containers'
 import { Button } from '../atoms/Button'
 import { FieldError } from '../atoms/FieldError'
 import { DialogActions } from './DialogActions'
+import { DialogDescription } from './dialogParts'
 import { ModalShell } from './ModalShell'
 
 /**
@@ -177,8 +177,8 @@ export function ConfirmDialog({
       initialFocus={danger ? cancelRef : (initialFocus ?? confirmRef)}
     >
       <div style={panelStyle} aria-busy={pending || undefined}>
-        <Dialog.Description
-          render={<div />}
+        <DialogDescription
+          as="div"
           style={bodyStyle}
           // Enter in a one-line field is the dialog's yes, as in any form
           // (MD2-20); a danger confirm is never one keypress away.
@@ -190,7 +190,7 @@ export function ConfirmDialog({
           }}
         >
           {body}
-        </Dialog.Description>
+        </DialogDescription>
         <FieldError>{error}</FieldError>
         <DialogActions>
           <Button

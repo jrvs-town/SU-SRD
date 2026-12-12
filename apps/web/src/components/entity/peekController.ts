@@ -191,7 +191,9 @@ export function installPeekController(doc: Document, callbacks: PeekControllerCa
       lastPress = performance.now()
       return
     }
-    // The Peek is the topmost thing: Escape dismisses it and nothing beneath.
+    // The Peek is the topmost thing: Escape dismisses it and nothing beneath
+    // (handled, so a modal <dialog> under it takes no close request from it).
+    event.preventDefault()
     event.stopPropagation()
     closeNow()
   }

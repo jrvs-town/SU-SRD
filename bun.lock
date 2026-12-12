@@ -51,7 +51,7 @@
         "@srdtown/api": "catalog:",
         "@srdtown/astro": "0.19.0",
         "@srdtown/core": "catalog:",
-        "@srdtown/ui": "0.31.1",
+        "@srdtown/ui": "0.31.2",
         "@srdtown/worker": "catalog:",
         "@tanstack/react-router": "1.170.31",
         "@tanstack/router-plugin": "1.168.34",
@@ -907,7 +907,7 @@
 
     "@srdtown/rules": ["@srdtown/rules@0.16.0", "", { "bin": { "srdtown-rules": "dist/bin.js" } }, "sha512-VYWzPB7tD3BEFc2Of5GDZGA5j6XYnUgVPFuBtK5V5ufYqVOYVWC+m0vm8P8dI6EJFjRsp8+dXVQT9SLXDZ9Xag=="],
 
-    "@srdtown/ui": ["@srdtown/ui@0.31.1", "", { "dependencies": { "@srdtown/core": "0.31.1", "lit": "^3.3.3" }, "peerDependencies": { "@lit-labs/ssr": ">=3", "astro": ">=5", "react": ">=18", "svelte": ">=5", "vue": ">=3.3" }, "optionalPeers": ["@lit-labs/ssr", "astro", "react", "svelte", "vue"] }, "sha512-6nBBQ31Fnx9EK5L0H5WLJ0eWvH/jXDl08NS5SFtznp6PHLfxljxsZr5dW0CV87cmTt1LCRGBVR8fRVXzvsaeYA=="],
+    "@srdtown/ui": ["@srdtown/ui@0.31.2", "", { "dependencies": { "@srdtown/core": "0.31.2", "lit": "^3.3.3" }, "peerDependencies": { "@lit-labs/ssr": ">=3", "astro": ">=5", "react": ">=18", "svelte": ">=5", "vue": ">=3.3" }, "optionalPeers": ["@lit-labs/ssr", "astro", "react", "svelte", "vue"] }, "sha512-ASK8OujXb1egSoQgHGc2V62fzzlfTFuhQUMuWoNYU8hs7rOO/9r27ZgbeaKevaranSKfld6FZVnQn0m4pkEa6A=="],
 
     "@srdtown/worker": ["@srdtown/worker@0.15.1", "", { "dependencies": { "arctic": "3.7.0" } }, "sha512-VV9rq72RpmM0bKQpEm2ykRGLNccrkpM8AGo0b/Lu+PcWhsz4wmlBN+jSNDcSAPvASTktfT/Vr/NZ6oEIpj3NCA=="],
 
@@ -2153,7 +2153,7 @@
 
     "@srdtown/astro/@srdtown/core": ["@srdtown/core@0.19.0", "", {}, "sha512-D2bju8DspUh3M5ZqwpHjml+PLUTq1xrvrVXWLCrY9aYxkF3mQhC39WwKOZuhC+QdvRFK2ymiATLC48mn0tVYHA=="],
 
-    "@srdtown/ui/@srdtown/core": ["@srdtown/core@0.31.1", "", {}, "sha512-jIfupD0qtTF1uJSmDotAhZMs5VBQ+C81z0Rhn0dRMP9VyVY6Kt7NY1l2pdSd/ZbsoB5ciLNBZY4lNi+LRf3Cow=="],
+    "@srdtown/ui/@srdtown/core": ["@srdtown/core@0.31.2", "", {}, "sha512-HBMAp7TlTvBf8eC127qIPXfFQhlOcRdBTIn66snubmOMoDa6wXvM1wlkpZ49cmCeHgRBFNnQ281U4uOiL5etTw=="],
 
     "@tanstack/router-generator/magic-string": ["magic-string@0.30.21", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.5" } }, "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ=="],
 

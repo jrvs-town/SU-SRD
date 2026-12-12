@@ -150,7 +150,13 @@ describe('starting over', () => {
   test('declining the Start blank question keeps the edited stats', async () => {
     await editedVeteran()
     await pick('Start blank')
-    await click('Cancel')
+    // The question's own Cancel: a modal <dialog> leaves the page's Cancel
+    // behind it, which a browser makes inert and happy-dom does not.
+    await act(async () => {
+      fireEvent.click(
+        within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Cancel' })
+      )
+    })
     await click('Next: Design')
     expect(screen.getByLabelText(/Hit Points/)).toHaveProperty('value', '12')
   })

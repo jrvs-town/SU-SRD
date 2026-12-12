@@ -49,8 +49,10 @@ describe('PilotIdentityPanel', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Change Class' }))
     })
     let dialog = await screen.findByRole('dialog')
+    // The picker's body is a chunk of its own: the dialog can be up before it.
+    const cancel = await within(dialog).findByRole('button', { name: 'Cancel' })
     await act(async () => {
-      fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+      fireEvent.click(cancel)
     })
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(patches).toEqual([])

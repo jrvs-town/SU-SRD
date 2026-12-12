@@ -14,6 +14,7 @@ import { captureException } from '../../lib/observability'
 import { entityCopy } from '../../messages/components-entity'
 import { CloseButton } from '../atoms/CloseButton'
 import { InlineRef } from '../atoms/InlineRef'
+import { overlayRootOf } from '../containers/dialogContext'
 import { EmptyState } from '../containers/EmptyState'
 import { Skeleton } from '../containers/Skeleton'
 import type { Down } from '../referenceEntity/card/cardChrome'
@@ -255,6 +256,8 @@ export function PeekPopup({
     [anchor, row, sheet, size]
   )
   const at = place?.at ?? anchor
+  // A trigger in an open modal dialog Peeks in it (the page under it is inert).
+  const overlayRoot = overlayRootOf(anchor)
   useEffect(() => {
     let live = true
     // A term is the app's own words: no schema to read.
@@ -315,7 +318,7 @@ export function PeekPopup({
           <Skeleton />
         )}
       </div>,
-      document.body
+      overlayRoot ?? document.body
     )
   }
 
@@ -326,9 +329,12 @@ export function PeekPopup({
         if (!open) onDismiss()
       }}
     >
-      <PreviewCard.Portal>
+      <PreviewCard.Portal container={overlayRoot}>
         <PreviewCard.Positioner
           anchor={at}
+          // Inside a dialog it is placed against the viewport, not the dialog,
+          // whose overflow would clip it.
+          positionMethod={overlayRoot ? 'fixed' : 'absolute'}
           // A trigger whose controls sit below it asks for the room above (r6 E20);
           // a Peek opened by focus sits above its line, a row's below the row (r6 G8).
           side={
