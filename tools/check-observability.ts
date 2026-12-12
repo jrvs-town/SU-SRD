@@ -22,7 +22,7 @@
  *      creation until 3.0.0 the dashboard counted one page load in six weeks.
  *   4. its Worker routes `ERROR_REPORT_PATH` to `handleErrorReport`.
  *
- * The rules are the kit's (`@srdtown/worker/errors/check`); this file reads
+ * The rules are the kit's (`srdtown/worker/errors/check`); this file reads
  * SU's files for them. Every TypeScript assertion reads PARSED source, never raw text, through
  * `Bun.Transpiler` (which drops comments). These files are heavily commented,
  * and a text match is satisfied by the prose — an init call commented out.
@@ -32,7 +32,7 @@
 
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { cspProblems, wiringProblems } from '@srdtown/worker/errors/check'
+import { cspProblems, wiringProblems } from 'srdtown/worker/errors/check'
 
 /** The module that owns init, relative to the repo root. */
 const MODULE_PATH = 'apps/web/src/lib/observability.ts'

@@ -3,7 +3,7 @@
  * inputs and Radio. `../index.css` imports the parts in cascade order.
  */
 
-/* The kit's checkbox and radio (@srdtown/ui st-checkbox and st-radio,
+/* The kit's checkbox and radio (srdtown/ui st-checkbox and st-radio,
    native) hold every Checkbox's box and Radio's input: laid out as if SU's own
    input stood in the page. The kit's st-field is a Field's own box (its
    inline style draws it). */

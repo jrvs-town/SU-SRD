@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { RoomDump } from '@srdtown/worker/rooms'
+import type { RoomDump } from 'srdtown/worker/rooms'
 import type { ArchiveBucket, BackupRooms, RoomKind } from '../backups'
 import { backUpRooms, backupKey, restoreRoom, roomNames } from '../backups'
 import { testDb } from './d1'

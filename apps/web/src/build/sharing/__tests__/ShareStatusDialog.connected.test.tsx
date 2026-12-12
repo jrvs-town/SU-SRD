@@ -1,4 +1,4 @@
-import '@srdtown/ui/switch'
+import 'srdtown/ui/switch'
 import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 

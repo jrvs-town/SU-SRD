@@ -5,9 +5,9 @@
  * (`messages/reference-endpoints.ts`), shipped byte for byte. **Do not reflow them.**
  */
 
-import { llmsTxt } from '@srdtown/api'
 import { PRODUCT } from 'game-domain/product'
 import { getEntitySlug } from 'salvageunion-reference'
+import { llmsTxt } from 'srdtown/api'
 import { apiSampleChassis } from '../../lib/apiSample'
 import { SITE_URL } from '../../lib/constants'
 import { schemaHref } from '../../lib/entityHref'

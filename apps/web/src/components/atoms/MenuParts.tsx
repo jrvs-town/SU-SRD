@@ -4,7 +4,7 @@ import { FOCUS_RING } from './interaction'
 import { ITEM, ITEM_LABEL, SEPARATOR, TRIGGER, TRIGGER_CAPS } from './menuLook'
 
 /**
- * MenuParts — a masthead menu drawn by this site and run by `@srdtown/ui`'s
+ * MenuParts — a masthead menu drawn by this site and run by `srdtown/ui`'s
  * `st-account-menu` in its `native` mode (`compositions/AccountMenu.tsx`):
  * the trigger, a row and the rule between groups, in `HeaderMenu`'s look
  * (`menuLook.ts`). The element gives the trigger its `aria-haspopup` and

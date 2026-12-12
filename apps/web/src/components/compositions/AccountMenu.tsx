@@ -18,7 +18,7 @@ import { MenuRow, MenuSeparator, MenuTrigger } from '../atoms/MenuParts'
  * **Changelog**, and in the app **Suggest or report** (ADR-057). The `compact` form is the avatar alone, for the phone's header
  * row, which has no room for a name.
  *
- * The menu is `@srdtown/ui`'s `st-account-menu` in its `native` mode: the
+ * The menu is `srdtown/ui`'s `st-account-menu` in its `native` mode: the
  * trigger and the rows are this site's own (`HeaderMenu`'s look, which the
  * bar's other menus wear), and the element runs the menu-button pattern
  * around them (ARIA, keys, typeahead, focus, closing). Its panel wears the
@@ -74,7 +74,7 @@ export function AccountMenu({
 }: AccountMenuProps) {
   useEffect(() => {
     // The class is used, so no bundler drops the module that defines it.
-    import('@srdtown/ui/account-menu')
+    import('srdtown/ui/account-menu')
       .then(({ StAccountMenu }) => StAccountMenu)
       .catch(() => undefined)
   }, [])

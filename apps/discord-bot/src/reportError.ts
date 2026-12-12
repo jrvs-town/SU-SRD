@@ -7,4 +7,4 @@
  * puts a many-line message's first line where Workers Logs shows it. Safe
  * under Bun, so shared code and its tests call it directly.
  */
-export { reportError } from '@srdtown/worker/errors'
+export { reportError } from 'srdtown/worker/errors'

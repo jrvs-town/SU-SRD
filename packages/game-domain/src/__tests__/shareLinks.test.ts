@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { parseShareSegment, segmentNames, shareSegment } from '@srdtown/core'
+import { parseShareSegment, segmentNames, shareSegment } from 'srdtown'
 import { publicPath } from '../entityKinds'
 
-// Links already shared must keep resolving through every @srdtown/core bump (ADR-032).
+// Links already shared must keep resolving through every srdtown bump (ADR-032).
 const ID = '0a1b2c3d-4e5f-4789-abcd-ef0123456789'
 
 describe('the share links this site has handed out', () => {

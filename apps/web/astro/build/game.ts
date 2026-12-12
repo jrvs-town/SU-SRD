@@ -1,14 +1,14 @@
 /**
- * SalvageUnion.io's game, as the SRD.town kit reads it (`@srdtown/core`'s `defineGame`).
- * `@srdtown/astro` builds `/api/info.json` from it.
+ * SalvageUnion.io's game, as the SRD.town kit reads it (`srdtown`'s `defineGame`).
+ * `srdtown/astro` builds `/api/info.json` from it.
  *
  * Books are keyed by `source`, as the data names them, with the edition of each the data cites and
  * the PDF's page count (su-rules `manifest.json`). The Starter Set is five booklets, each paginated
  * from 1, so its count is the longest booklet's. The edition is the 2.0a update, dated by Leyline
  * Press's announcement (2 August 2024).
  */
-import type { GameConfig } from '@srdtown/core'
-import { defineGame } from '@srdtown/core'
+import type { GameConfig } from 'srdtown'
+import { defineGame } from 'srdtown'
 import { SITE_NAME } from '../../src/lib/documentHead'
 import { compositionsCopy } from '../../src/messages/components-compositions'
 import { endpointsCopy } from '../../src/messages/reference-endpoints'

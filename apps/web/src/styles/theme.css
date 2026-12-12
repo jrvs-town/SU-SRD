@@ -259,7 +259,7 @@
   --dur-loop: 2s;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* === The SRD.town kit's roles (@srdtown/ui) ===
+  /* === The SRD.town kit's roles (srdtown/ui) ===
      Filled from the tokens above, so every `st-*` element (the footer's
      JRVS.works stamp today) wears the Workshop Manual: paper and ink, rust the
      one action colour, Barlow. Roles only, read by the kit's elements; no

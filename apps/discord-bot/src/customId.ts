@@ -12,7 +12,7 @@
  * Keeping it free of the command modules avoids an import cycle.
  */
 
-import { customIds } from '@srdtown/bot'
+import { customIds } from 'srdtown/bot'
 
 /**
  * The actions a button can re-invoke. `roll` re-rolls a named Salvage Union

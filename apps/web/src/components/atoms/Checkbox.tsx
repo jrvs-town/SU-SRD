@@ -33,7 +33,7 @@ const WORDS_ROW = {
 } satisfies CSSProperties
 
 /**
- * The kit's checkbox (`@srdtown/ui`'s `st-checkbox`, native) around SU's own
+ * The kit's checkbox (`srdtown/ui`'s `st-checkbox`, native) around SU's own
  * input: it stays in the page with SU's look and the browser's
  * behaviour, and works without script, so the element's code never loads.
  * `st-checkbox[native]` is `display: contents` (partials/atoms-fields.css).

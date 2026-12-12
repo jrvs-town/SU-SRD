@@ -3,8 +3,8 @@
  * state and the switch stays put until `checked` changes.
  */
 import { describe, expect, it } from 'bun:test'
-import type { StSwitch } from '@srdtown/ui/switch'
-import '@srdtown/ui/switch'
+import type { StSwitch } from 'srdtown/ui/switch'
+import 'srdtown/ui/switch'
 import { render } from '@testing-library/react'
 import { Switch } from '../Switch'
 

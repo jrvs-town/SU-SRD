@@ -1,5 +1,5 @@
 /**
- * The one gate registry, run by the SRD.town kit's runner (`@srdtown/gates`):
+ * The one gate registry, run by the SRD.town kit's runner (`srdtown/gates`):
  * `bun run check` (profile `full`), `bun run check:fast`, lefthook's
  * pre-push (`--profile=pre-push`), CI's static-checks job (`--profile=ci
  * --areas=…`) and the nightly run (`--profile=nightly`) all read this list,
@@ -19,7 +19,7 @@
  * Usage: `bun run check [<id> …] [--profile=<p> | --fast] [--areas=a,b]
  * [--skip=a,b] [--jobs=N] [--list] [--verbose]`
  */
-import { type CheckSpec, defineGates } from '@srdtown/gates'
+import { type CheckSpec, defineGates } from 'srdtown/gates'
 
 const ALL = ['full', 'fast', 'pre-push', 'ci'] as const
 const REPO_INVARIANT = ['code', 'docs'] as const

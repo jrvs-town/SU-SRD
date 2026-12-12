@@ -15,7 +15,7 @@
  * prints them.
  *
  * This gate needs no book; it is the kit's lock gate (`runLockGate` in
- * `@srdtown/rules/fidelity`) over SU's strings and stat blocks. It fails when:
+ * `srdtown/rules/fidelity`) over SU's strings and stat blocks. It fails when:
  *
  *   - a prose string or stat block has no lock entry, or its entry was for different text:
  *     the edit has not been checked against the book. Run
@@ -43,12 +43,12 @@
  */
 
 import { join } from 'node:path'
-import type { LockItem } from '@srdtown/rules/fidelity'
-import { runLockGate } from '@srdtown/rules/fidelity'
 import { collectProse, LOCK_COMMENT, LOCK_PATH } from 'gates/lib/proseFidelity'
 import { assertScanFloor } from 'gates/lib/scanFloor'
 import { collectStats } from 'gates/lib/statFidelity'
 import { PROSE_RULES } from 'salvageunion-reference/proseDeviations'
+import type { LockItem } from 'srdtown/rules/fidelity'
+import { runLockGate } from 'srdtown/rules/fidelity'
 
 const BASELINE_PATH = join(import.meta.dir, 'baselines', 'fidelity.json')
 

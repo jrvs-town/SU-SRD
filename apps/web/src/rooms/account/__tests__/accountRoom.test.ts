@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
-import { migrateRoom as migrate } from '@srdtown/worker/rooms'
 import { downtimeClaimOpId, downtimeStepOpId } from 'game-domain/ops/downtimeStep'
 import { CRAFT_STEP_NAME, downtimeStepNames } from 'game-domain/rules/downtime'
+import { migrateRoom as migrate } from 'srdtown/worker/rooms'
 import { bunSql } from '../../__tests__/bunSql'
 import {
   AT,

@@ -13,7 +13,7 @@
  *   - the root `typecheck`, `test` and `build`, once before they fan out over
  *     the workspaces, and each app's `dev`
  *   - `tools/testPreload.ts`, so a bare `bun test` works too
- *   - `bun run check` (`@srdtown/gates`), as `gates.config.ts`'s `prepare` step,
+ *   - `bun run check` (`srdtown/gates`), as `gates.config.ts`'s `prepare` step,
  *     before it launches checks in parallel
  *
  * ## Why a stamp, not "always regenerate"

@@ -6,7 +6,7 @@
  * It replaces grepping the extract by hand: `grep -C3 'Heat Cap'` returns
  * 40 KB, a line wrap hides a hit ("Heat\nCapacity": 11–19% of hits in an
  * audit), and every hit needs a second grep for its page marker. Each page is
- * searched by `@srdtown/rules` (the SRD.town kit), with typography folded and
+ * searched by `srdtown/rules` (the SRD.town kit), with typography folded and
  * wraps joined, so a term matches across a line break and a hyphenated line end.
  *
  *   bun run rules:find heat cap           the 2.0a books (Core Book, expansions)
@@ -22,15 +22,9 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { SearchText } from '@srdtown/rules'
-import {
-  formatHit,
-  joinWraps,
-  findHits as kitFindHits,
-  snippets,
-  termPattern,
-} from '@srdtown/rules'
 import { BOOK_SPECS, pickLatest } from 'gates/lib/rulesBooks'
+import type { SearchText } from 'srdtown/rules'
+import { formatHit, joinWraps, findHits as kitFindHits, snippets, termPattern } from 'srdtown/rules'
 import { findExtractDir, LAYER_DIR } from './rulesExtract'
 
 // The matching is the SRD.town kit's: a page's text on one line (typography

@@ -6,11 +6,11 @@
  */
 
 import type { WebSocket as RoomSocket } from '@cloudflare/workers-types'
-import type { SocketPresence } from '@srdtown/worker/rooms'
-import { isHere, presentMembers } from '@srdtown/worker/rooms'
 import type { SheetVitals } from 'game-domain/botWire'
 import { applyOp } from 'game-domain/ops/applyOp'
 import { isDowntimeStepOp } from 'game-domain/ops/downtimeStep'
+import type { SocketPresence } from 'srdtown/worker/rooms'
+import { isHere, presentMembers } from 'srdtown/worker/rooms'
 import { AccountRoomLogic } from '../rooms/account/accountRoomLogic'
 import { ACCOUNT_ACTS, ACCOUNT_READ_ACTS } from '../rooms/account/acts'
 import { shelfSnapshot } from '../rooms/account/feed'

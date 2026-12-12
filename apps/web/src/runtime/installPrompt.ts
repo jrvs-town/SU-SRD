@@ -5,7 +5,7 @@
  * The site never asks: no banner, no dialog on arrival. The browser's own
  * offer (`beforeinstallprompt`: Chrome, Edge and the other Chromium browsers)
  * is held, which also keeps Android's own banner shut, and handed to the
- * kit's `st-install-prompt` around the foot's control (`@srdtown/ui`, a chunk
+ * kit's `st-install-prompt` around the foot's control (`srdtown/ui`, a chunk
  * only a browser that makes the offer ever fetches). It shows the control
  * while it holds the offer and spends it when the reader presses it. An
  * installed app gets no offer.

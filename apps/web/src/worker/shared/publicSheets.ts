@@ -12,7 +12,7 @@
  * - **No listing.** Reads take a kind and an address; nothing enumerates.
  */
 
-import { parseShareSegment } from '@srdtown/core'
+import { parseShareSegment } from 'srdtown'
 import type { PreviewAnswer, PreviewKind } from '../../lib/linkPreview/previewSummary'
 import type { SharedDb } from './db'
 import { parseJson } from './db'
@@ -23,7 +23,7 @@ const PREFIX_MATCH_CAP = 8
 type Columns = { page: string; preview: string }
 
 /**
- * The row an address segment names (`@srdtown/core`'s `parseShareSegment`): a short
+ * The row an address segment names (`srdtown`'s `parseShareSegment`): a short
  * address's prefix, else the whole segment as an app id; the oldest row when
  * a prefix matches two.
  */

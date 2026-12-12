@@ -1,5 +1,5 @@
 /**
- * The sitemap, written by `@srdtown/astro` (Astro's own, `sitemap-index.xml`
+ * The sitemap, written by `srdtown/astro` (Astro's own, `sitemap-index.xml`
  * over `sitemap-0.xml`): what SalvageUnion.io keeps out of it and dates.
  *
  * The app's public pages (`/build/`) have their own urlset,
@@ -10,8 +10,8 @@
  * as a net under the names, any URL with a file's extension (a `.og.png`).
  */
 
-import type { SitemapOptions } from '@srdtown/astro'
-import { sitemapFilter } from '@srdtown/astro'
+import type { SitemapOptions } from 'srdtown/astro'
+import { sitemapFilter } from 'srdtown/astro'
 import { appPath } from '../../src/lib/appBase'
 import { SITE_URL } from '../../src/lib/constants'
 import { readChangelog } from '../../src/lib/gitChangelog'

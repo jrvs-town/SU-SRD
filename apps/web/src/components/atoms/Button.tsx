@@ -49,7 +49,7 @@ const KIT_VARIANT = {
 } as const
 
 /**
- * The kit's button (`@srdtown/ui`'s `st-button`, native) around SU's own
+ * The kit's button (`srdtown/ui`'s `st-button`, native) around SU's own
  * element: the button stays in the page with SU's classes, handlers and
  * semantics, and works without script, so the element's code never loads.
  * `st-button[native]` is `display: contents` (partials/button.css).

@@ -21,8 +21,8 @@
  * without it the API cannot say what a weapon does.
  */
 
-import { datasetManifestWith, datasetUrls, jsonFile, withSchemaId } from '@srdtown/api'
-import { sha256HexSync } from '@srdtown/api/node'
+import { datasetManifestWith, datasetUrls, jsonFile, withSchemaId } from 'srdtown/api'
+import { sha256HexSync } from 'srdtown/api/node'
 import { API_VERSION } from '../../lib/apiV1Paths'
 import { SITE_URL } from '../../lib/constants'
 import { getEntitySchemas, getSchemaCatalog } from '../../lib/gameData'

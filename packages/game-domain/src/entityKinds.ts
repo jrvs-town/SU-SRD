@@ -5,10 +5,10 @@
  * Routes and bodies speak the singular kind (`pilot`); tables speak the
  * plural (`pilots`). This module is the one map between them, read by the
  * client, the Worker and the Discord bot. It imports nothing but
- * `@srdtown/core`'s share links, so the bot can read it without pulling in React.
+ * `srdtown`'s share links, so the bot can read it without pulling in React.
  */
 
-import { sharePath } from '@srdtown/core'
+import { sharePath } from 'srdtown'
 
 /** Every kind with a sheet of its own: a pilot, mech, crawler or built NPC. */
 export const ENTITY_KINDS = ['pilot', 'mech', 'crawler', 'npc'] as const

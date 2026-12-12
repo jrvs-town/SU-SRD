@@ -9,7 +9,7 @@ import { Tab, TabList, Tabs } from '../Tabs'
 
 // The kit's tabs never arrive here (offline, or a chunk gone after a deploy),
 // so the row stays on its stand-in for the whole file.
-mock.module('@srdtown/ui/tab', () => ({
+mock.module('srdtown/ui/tab', () => ({
   get StTab(): never {
     throw new Error('offline')
   },

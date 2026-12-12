@@ -1,4 +1,4 @@
-import type { RoomMigrations as Migrations } from '@srdtown/worker/rooms'
+import type { RoomMigrations as Migrations } from 'srdtown/worker/rooms'
 import {
   ACCOUNT_ROOM_DISCORD_NAME,
   ACCOUNT_ROOM_GAMES,

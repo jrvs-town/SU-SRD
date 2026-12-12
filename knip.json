@@ -7,7 +7,7 @@
   // --treat-tag-hints-as-errors does not catch a stale tag; don't add it as a guard.
   "tags": ["-public", "-knipignore"],
   "workspaces": {
-    // The root's only code is the check registry, read by `srdtown-gates`.
+    // The root's only code is the check registry, read by `srdtown gates`.
     ".": {
       "entry": ["gates.config.ts"]
     },

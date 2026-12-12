@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { migrateRoom as migrate } from '@srdtown/worker/rooms'
+import { migrateRoom as migrate } from 'srdtown/worker/rooms'
 import { bunSql } from '../../__tests__/bunSql'
 import { AT, bodies, PLAYER, STRANGER, stubApplyOp } from '../../game/__tests__/harness'
 import { shelfPublished } from '../../publish'

@@ -1,5 +1,5 @@
-import type { DiscordReplyBlock, DiscordReplySample } from '@srdtown/ui/discord-reply'
 import { createElement } from 'react'
+import type { DiscordReplyBlock, DiscordReplySample } from 'srdtown/ui/discord-reply'
 import type { SampleBlock, SampleButton, SampleReply } from '../generated/discordSamples'
 import { MARK_SRC } from '../lib/documentHead'
 import { referenceCopy } from '../messages/reference'
@@ -8,7 +8,7 @@ import { referenceCopy } from '../messages/reference'
  * DiscordReply — a screenshot of the bot's reply, drawn: the command as
  * typed, then the reply the bot's own builders return (`DISCORD_SAMPLES`,
  * generated from `apps/discord-bot/src/sampleReplies.ts`), so the picture
- * cannot drift from what the bot sends. It is `@srdtown/ui`'s
+ * cannot drift from what the bot sends. It is `srdtown/ui`'s
  * `st-discord-reply`, in Discord's colours, fitted to this page in
  * `discord-reply.css`. A reference page loads no script for it: its tag is
  * server-rendered with its shadow root (`astro/lib/stamps.ts`), so the reply

@@ -9,8 +9,8 @@
  * the reference pages import it as data, never the bot itself.
  */
 
-import type { CommandJson, CommandListEntry } from '@srdtown/bot'
-import { commandList as kitCommandList, renderCommandListModule as kitRender } from '@srdtown/bot'
+import type { CommandJson, CommandListEntry } from 'srdtown/bot'
+import { commandList as kitCommandList, renderCommandListModule as kitRender } from 'srdtown/bot'
 import { suCommand } from './commands/su'
 
 export type { CommandListEntry }

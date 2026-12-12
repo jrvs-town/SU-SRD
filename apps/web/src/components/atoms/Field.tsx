@@ -242,7 +242,7 @@ function FieldLabel({
 }
 
 /**
- * The kit's field (`@srdtown/ui`'s `st-field`, native) as the Field's own box,
+ * The kit's field (`srdtown/ui`'s `st-field`, native) as the Field's own box,
  * holding SU's label and control: they stay in the page with SU's look and the
  * browser's behaviour, and work without script, so the element's code never
  * loads. The host takes the root's class and style, so the rules that lay a

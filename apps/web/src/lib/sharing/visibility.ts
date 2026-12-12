@@ -20,16 +20,17 @@
  * Pure: the control (`build/sharing/WhoCanSee.tsx`) draws these, and the
  * connected settings (`ShareSettings.tsx`) decide which write each one makes.
  */
-import type { Visibility as KitVisibility } from '@srdtown/core'
-import { visibilityOf } from '@srdtown/core'
+
 import type { PublicKind } from 'game-domain/entityKinds'
+import type { Visibility as KitVisibility } from 'srdtown'
+import { visibilityOf } from 'srdtown'
 import { CREDIT_EVERY_PUBLIC_PATTERN } from '../../build/rulings.model'
 import { libSharingCopy } from '../../messages/lib-sharing'
 
 /** The kinds of player thing a player can share. */
 export type ShareKind = PublicKind
 
-/** Who can see it: the same three answers for every kind (`@srdtown/core`). */
+/** Who can see it: the same three answers for every kind (`srdtown`). */
 export type Visibility = KitVisibility
 
 /** One answer as the control draws it. */

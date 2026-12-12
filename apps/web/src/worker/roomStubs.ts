@@ -5,7 +5,7 @@
 
 import { exports } from 'cloudflare:workers'
 import type { DurableObjectNamespace } from '@cloudflare/workers-types'
-import type { RoomDump } from '@srdtown/worker/rooms'
+import type { RoomDump } from 'srdtown/worker/rooms'
 import type { GameActAnswer, GameActArgs, GameActName, GameActResult } from '../rooms/game/acts'
 import type { HomeAddress, UnitHome } from '../rooms/handoff'
 import type { AccountRoom, GameRoom } from './rooms'

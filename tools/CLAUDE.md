@@ -6,7 +6,7 @@ says what runs it and why; read that, not a roster. They reach `gates`
 relative path.
 
 **Every gate is registered once**, in the `CHECKS` list in
-[`gates.config.ts`](../gates.config.ts), run by the kit's `@srdtown/gates`:
+[`gates.config.ts`](../gates.config.ts), run by the kit's `srdtown/gates`:
 `bun run check`, `check:fast`, pre-push and CI's `static-checks` all run it
 with a different profile.
 
