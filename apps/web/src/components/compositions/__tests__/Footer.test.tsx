@@ -95,28 +95,30 @@ describe('Footer', () => {
         expect(container.querySelector('.su-footer__legal a')).toBeNull()
       })
 
-      // At 375px the links once shared a flex row with the licence and left it
-      // ~64px wide. The band's row wraps, so the two are separate children.
-      test('sets the site’s map over the licence row: licence at its start, the mark at its end', () => {
+      // duality.town's layout: one row, the licence at its start and the
+      // site's links over the stamps at its end (`footer.css` stacks them on
+      // a phone).
+      test('sets the licence at the row’s start, the site links and the mark at its end', () => {
         const { container } = render(
           <Footer links={LINKS} poweredBySalvageUrl="/mark.webp" foot={foot} />
         )
         const rows = container.querySelectorAll('footer .su-chapter-foot__row')
-        const map = rows[rows.length - 2] as HTMLElement
-        expect(map.contains(screen.getByRole('navigation', { name: 'Site' }))).toBe(true)
-        const [start, end] = Array.from(rows[rows.length - 1]?.children ?? []) as HTMLElement[]
+        expect(rows).toHaveLength(1)
+        const [start, end] = Array.from(rows[0]?.children ?? []) as HTMLElement[]
         expect(start?.querySelector('.su-footer__legal')).not.toBeNull()
+        expect(end?.contains(screen.getByRole('navigation', { name: 'Site' }))).toBe(true)
         expect(end?.contains(screen.getByAltText('Powered by Salvage'))).toBe(true)
       })
 
-      test('maps each area of the Union bar as a named list, and says it is a fan project', () => {
+      // The Union bar names its areas and lists their pages; the foot keeps
+      // to the site's own row, so it never eats a laptop's screen (Jrvs).
+      test('keeps to the site’s own pages, not the Union bar’s map, and says it is a fan project', () => {
         const { container } = render(
           <Footer links={LINKS} poweredBySalvageUrl="/mark.webp" foot={foot} />
         )
-        for (const area of ['Reference', 'Builder', 'Campaigns']) {
-          expect(screen.getByRole('list', { name: area })).not.toBeNull()
-        }
-        expect(container.querySelector('a[href="/roll-tables/"]')).not.toBeNull()
+        expect(screen.queryByRole('list', { name: 'Builder' })).toBeNull()
+        expect(container.querySelector('a[href="/roll-tables/"]')).toBeNull()
+        expect(screen.getAllByRole('navigation')).toHaveLength(1)
         expect(container.querySelector('.su-footer__legal')?.textContent).toContain(
           'SalvageUnion.io is an unofficial fan project, not affiliated with Leyline Press.'
         )

@@ -486,7 +486,7 @@
   }
 
   /* The website around a page stays off its printout (r4 E9): the Union bar,
-     the footer's licence row and links, a band's buttons (Share, Build With
+     the footer's row (licence, links, stamps), a band's buttons (Share, Build With
      This) and a listing's view switch. A sortable column keeps its label: it
      is the table's head. */
   .su-union-bar:not(#\#),

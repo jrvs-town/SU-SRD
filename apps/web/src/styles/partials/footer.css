@@ -5,11 +5,13 @@
 
 /* ══ The Footer ════════════════════════════════════════════════════════════ */
 /*
- * The Footer (`compositions/Footer.tsx`): both tools' page foot band. Its first
- * row is the site's map, a column an area of the Union bar and one for the
- * site's own pages; under a paper hairline, the licence row: the fan-project
- * line and the licence at the start, the mark at the end. The row wraps
- * (`.su-chapter-foot__row`), so a phone stacks the licence over the mark.
+ * The Footer (`compositions/Footer.tsx`): both tools' page foot band, laid
+ * out as duality.town's is. On a wide screen the licence sits at a reading
+ * width at the row's start; at its end the site's own pages stand in short
+ * columns of two, level with its first line, and the stamps sit under them
+ * in the height the licence leaves, so they add none. A phone stacks them in
+ * reading order: the licence, the links on one wrapping row under a paper
+ * hairline, then the stamps.
  */
 .su-footer {
   display: block;
@@ -36,42 +38,77 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* The map (`.su-grid`): four columns on a desk, two on a phone, each
-   column's links one under another. */
-.su-footer__directory {
-  --su-grid-gap: var(--space-24);
-  --su-grid-max: 2;
-  padding-block: var(--space-24) var(--space-12);
-  width: 100%;
+/* One grid over the band's wrapping row: the end's two parts (`SiteLinks`,
+   `Marks`) are its cells, beside the licence. */
+.su-footer .su-chapter-foot__row {
+  align-items: start;
+  display: grid;
+  gap: var(--space-12);
+  grid-template-areas: 'legal' 'links' 'marks';
+  grid-template-columns: minmax(0, 1fr);
 }
 
-@media (width >= 48rem) {
-  .su-footer__directory {
-    --su-grid-max: 4;
-  }
+.su-footer .su-chapter-foot__start {
+  grid-area: legal;
 }
 
-/* Its row is a block, not the licence row's two ends; the licence row under
-   it starts at a paper hairline. */
-.su-chapter-foot__lead {
-  display: block;
+.su-footer .su-chapter-foot__end {
+  display: contents;
 }
 
-.su-chapter-foot__lead + .su-chapter-foot__row {
-  align-items: center;
+.su-footer__site {
   border-top: var(--bw-hairline) solid var(--color-paper-30);
-}
-
-.su-footer__head {
-  margin: 0 0 var(--space-4);
+  grid-area: links;
+  padding-block-start: var(--space-8);
 }
 
 .su-footer__links {
+  column-gap: var(--space-16);
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+@media (width >= 48rem) {
+  .su-footer .su-chapter-foot__row {
+    column-gap: var(--space-48);
+    grid-template-areas: 'legal links' 'legal marks';
+    grid-template-columns: minmax(0, 52rem) auto;
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+    padding-block: var(--space-16);
+  }
+
+  .su-footer__site {
+    border-top: 0;
+    justify-self: end;
+    padding-block-start: 0;
+  }
+
+  /* Short columns of two, level with the licence's first line: however many
+     pages there are (six with Install app), they take two lines, so under a
+     fine pointer the stamps beneath stay within the licence's height (Jrvs);
+     a coarse pointer's 44px targets make the end a little taller. */
+  .su-footer__links {
+    column-gap: var(--space-32);
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    row-gap: var(--space-4);
+  }
+
+  .su-footer__marks {
+    align-self: end;
+    justify-self: end;
+  }
+
+  /* Beside the licence the links' column is as wide as its widest link:
+     opened, the iOS install line wraps rather than widening it past this. */
+  .su-footer__install-how p {
+    max-inline-size: 16rem;
+  }
 }
 
 /* Chrome, not prose: the band's own text colour (ink, or paper on a dark band), underlined. */
@@ -85,6 +122,14 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+/* Beside the licence, under a fine pointer, a link is a line tall (24px, WCAG
+   2.5.8); a coarse pointer keeps its 44px (below). */
+@media (width >= 48rem) and (pointer: fine) {
+  .su-footer__link {
+    min-height: 24px;
+  }
 }
 
 /* Keyboard focus is the one ring (`FOCUS_RING`, chrome K9), not the hover's
@@ -120,6 +165,14 @@
   text-decoration-thickness: 1px;
   text-transform: none;
   text-underline-offset: 3px;
+}
+
+/* A line tall beside the licence, as the links are (`.su-footer__link`). */
+@media (width >= 48rem) and (pointer: fine) {
+  .su-footer__install st-button > .su-btn {
+    height: auto;
+    min-height: 24px;
+  }
 }
 
 @media (hover: hover) {
@@ -197,14 +250,15 @@
   width: 40px;
 }
 
-/* The row's end (`Marks`): the family's stamps, then the mark, on one line.
- * The stamps are 24px tall to the mark's 40px, so the row keeps the height it
- * had with the mark alone, at every width. Their ink is the band's text
- * colour (both draw in currentColor). */
+/* Under the site links (`Marks`): the family's stamps, then the mark, on one
+ * line. The stamps are 24px tall to the mark's 40px, so the line is the
+ * mark's height at every width. Their ink is the band's text colour (both
+ * draw in currentColor). */
 .su-footer__marks {
   align-items: center;
   display: flex;
   gap: var(--space-16);
+  grid-area: marks;
 }
 
 .su-footer__stamp {
