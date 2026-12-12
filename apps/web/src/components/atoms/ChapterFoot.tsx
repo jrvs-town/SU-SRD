@@ -21,8 +21,6 @@ export type ChapterFootProps = {
    * band's top edge at the row's end, above the site links.
    */
   cite?: ReactNode
-  /** A row over the licence's: the site's own pages (`Footer`). */
-  lead?: ReactNode
   /** The licence, at the row's start. */
   start?: ReactNode
   /** The site links and the mark, at the row's end. */
@@ -37,7 +35,7 @@ const ROOT = {
   width: '100%',
 } satisfies CSSProperties
 
-export function ChapterFoot({ cite, lead, start, end, measure }: ChapterFootProps) {
+export function ChapterFoot({ cite, start, end, measure }: ChapterFootProps) {
   return (
     <div
       className="su-chapter-foot"
@@ -53,7 +51,6 @@ export function ChapterFoot({ cite, lead, start, end, measure }: ChapterFootProp
         <Speckle grain="ink" />
       </span>
       {cite != null && <div className="su-chapter-foot__cite">{cite}</div>}
-      {lead != null && <div className="su-chapter-foot__row su-chapter-foot__lead">{lead}</div>}
       <div className="su-chapter-foot__row">
         {start != null && <div className="su-chapter-foot__start">{start}</div>}
         {end != null && <div className="su-chapter-foot__end">{end}</div>}

@@ -22,10 +22,13 @@ import { FOCUS_RING } from '../atoms/interaction'
  *   (ruleset Source 2, E9). It has no ink rule: the band's colour runs edge
  *   to edge. A player-made page (a saved pattern) puts its `credit` there
  *   instead: "Homebrew // Made by alxjrvs".
- * - **Every page** carries the site's own pages (`links`, through
- *   `LinkComponent`) on one row; under it the licence's required legal text
- *   and, at the row's end, the family's stamps (`Marks`) and the "Powered by
- *   Salvage" mark, reversed to paper on a ground that prints paper.
+ * - **Every page** carries, as duality.town's footer does, the licence's
+ *   required legal text at a reading width at the row's start and, at its
+ *   end, the site's own pages (`links`, through `LinkComponent`) in a short
+ *   block of two lines over the family's stamps (`Marks`) and the "Powered by Salvage"
+ *   mark, reversed to paper on a ground that prints paper. A phone stacks
+ *   them: the stamps, the licence, then the links on one wrapping row
+ *   (`footer.css`).
  */
 
 /** One printing a book page cites: the book (and booklet), and its page. */
@@ -82,8 +85,8 @@ function Legal() {
 }
 
 /**
- * The site's own pages, on one wrapping row over the licence (Jrvs: the foot
- * must not eat the screen). The Union bar's areas are not mapped here: the
+ * The site's own pages, in a short block beside the licence, or one
+ * wrapping row under it on a phone (Jrvs: the foot must not eat the screen). The Union bar's areas are not mapped here: the
  * bar names each, its rail lists an area's pages on every page in it, and a
  * phone reads the same map in its drawer.
  */
@@ -249,9 +252,13 @@ export function Footer({ links, poweredBySalvageUrl, foot, LinkComponent = 'a' }
             </>
           ) : undefined
         }
-        lead={<SiteLinks links={links} LinkComponent={LinkComponent} />}
         start={<Legal />}
-        end={<Marks src={poweredBySalvageUrl} />}
+        end={
+          <>
+            <SiteLinks links={links} LinkComponent={LinkComponent} />
+            <Marks src={poweredBySalvageUrl} />
+          </>
+        }
       />
     </footer>
   )

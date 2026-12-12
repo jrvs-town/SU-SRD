@@ -5,10 +5,12 @@
 
 /* ══ The Footer ════════════════════════════════════════════════════════════ */
 /*
- * The Footer (`compositions/Footer.tsx`): both tools' page foot band. Its first
- * row is the site's own pages, one wrapping line of links; under a paper hairline, the licence row: the fan-project
- * line and the licence at the start, the mark at the end. The row wraps
- * (`.su-chapter-foot__row`), so a phone stacks the licence over the mark.
+ * The Footer (`compositions/Footer.tsx`): both tools' page foot band, laid out
+ * as duality.town's is. On a wide screen the licence sits at a reading width
+ * at the row's start; at its end the site's own pages stand in a short
+ * block of two lines level with its first line, and the stamps sit under them
+ * in the height the licence leaves, so they add none. A phone stacks the stamps, the
+ * licence, then the links on one wrapping row under a paper hairline.
  */
 .su-footer {
   display: block;
@@ -35,26 +37,31 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* The site's own pages (`SiteLinks`): one wrapping row over the licence, so
-   the band stays a few lines tall at every width (Jrvs). */
+/* One grid over the band's wrapping row: the end's two parts (`SiteLinks`,
+   `Marks`) are its cells, beside the licence. */
+.su-footer .su-chapter-foot__row {
+  align-items: start;
+  display: grid;
+  gap: var(--space-12);
+  grid-template-areas: 'marks' 'legal' 'links';
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.su-footer .su-chapter-foot__start {
+  grid-area: legal;
+}
+
+.su-footer .su-chapter-foot__end {
+  display: contents;
+}
+
 .su-footer__site {
-  width: 100%;
-}
-
-/* Its row is a block, not the licence row's two ends; the licence row under
-   it starts at a paper hairline. */
-.su-chapter-foot__lead {
-  display: block;
-  padding-block: var(--space-8) var(--space-4);
-}
-
-.su-chapter-foot__lead + .su-chapter-foot__row {
-  align-items: center;
   border-top: var(--bw-hairline) solid var(--color-paper-30);
+  grid-area: links;
 }
 
 .su-footer__links {
-  column-gap: var(--space-24);
+  column-gap: var(--space-16);
   display: flex;
   flex-flow: row wrap;
   list-style: none;
@@ -62,10 +69,33 @@
   padding: 0;
 }
 
-/* A phone keeps the row to as few lines as it can (the home fits one screen). */
-@media not (width >= 40rem) {
+@media (width >= 48rem) {
+  .su-footer .su-chapter-foot__row {
+    column-gap: var(--space-48);
+    grid-template-areas: 'legal links' 'legal marks';
+    grid-template-columns: minmax(0, 52rem) auto;
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+    padding-block: var(--space-16);
+  }
+
+  .su-footer__site {
+    border-top: 0;
+    justify-self: end;
+  }
+
+  /* A short block, level with the licence's first line: narrow enough that
+     the site's five pages take two lines, so the stamps under them stay
+     within the licence's height (Jrvs). */
   .su-footer__links {
-    column-gap: var(--space-16);
+    column-gap: var(--space-32);
+    max-inline-size: 13rem;
+    row-gap: var(--space-4);
+  }
+
+  .su-footer__marks {
+    align-self: end;
+    justify-self: end;
   }
 }
 
@@ -80,6 +110,14 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+/* Beside the licence, under a fine pointer, a link is a line tall (24px, WCAG
+   2.5.8); a coarse pointer keeps its 44px (below). */
+@media (width >= 48rem) and (pointer: fine) {
+  .su-footer__link {
+    min-height: 24px;
+  }
 }
 
 /* Keyboard focus is the one ring (`FOCUS_RING`, chrome K9), not the hover's
@@ -200,6 +238,7 @@
   align-items: center;
   display: flex;
   gap: var(--space-16);
+  grid-area: marks;
 }
 
 .su-footer__stamp {
