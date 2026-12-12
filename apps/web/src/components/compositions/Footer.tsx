@@ -24,11 +24,10 @@ import { FOCUS_RING } from '../atoms/interaction'
  *   instead: "Homebrew // Made by alxjrvs".
  * - **Every page** carries, as duality.town's footer does, the licence's
  *   required legal text at a reading width at the row's start and, at its
- *   end, the site's own pages (`links`, through `LinkComponent`) in a short
- *   block of two lines over the family's stamps (`Marks`) and the "Powered by Salvage"
+ *   end, the site's own pages (`links`, through `LinkComponent`) in short
+ *   columns over the family's stamps (`Marks`) and the "Powered by Salvage"
  *   mark, reversed to paper on a ground that prints paper. A phone stacks
- *   them: the stamps, the licence, then the links on one wrapping row
- *   (`footer.css`).
+ *   them in reading order: the licence, the links, the stamps (`footer.css`).
  */
 
 /** One printing a book page cites: the book (and booklet), and its page. */
@@ -85,10 +84,11 @@ function Legal() {
 }
 
 /**
- * The site's own pages, in a short block beside the licence, or one
- * wrapping row under it on a phone (Jrvs: the foot must not eat the screen). The Union bar's areas are not mapped here: the
- * bar names each, its rail lists an area's pages on every page in it, and a
- * phone reads the same map in its drawer.
+ * The site's own pages, in short columns beside the licence, or one wrapping
+ * row under it on a phone (Jrvs: the foot must not eat the screen). The Union
+ * bar's areas are not mapped here: the bar names each, its rail lists an
+ * area's pages on every page in it, and a phone reads the same map in its
+ * drawer.
  */
 function SiteLinks({
   links,

@@ -5,12 +5,13 @@
 
 /* ══ The Footer ════════════════════════════════════════════════════════════ */
 /*
- * The Footer (`compositions/Footer.tsx`): both tools' page foot band, laid out
- * as duality.town's is. On a wide screen the licence sits at a reading width
- * at the row's start; at its end the site's own pages stand in a short
- * block of two lines level with its first line, and the stamps sit under them
- * in the height the licence leaves, so they add none. A phone stacks the stamps, the
- * licence, then the links on one wrapping row under a paper hairline.
+ * The Footer (`compositions/Footer.tsx`): both tools' page foot band, laid
+ * out as duality.town's is. On a wide screen the licence sits at a reading
+ * width at the row's start; at its end the site's own pages stand in short
+ * columns of two, level with its first line, and the stamps sit under them
+ * in the height the licence leaves, so they add none. A phone stacks them in
+ * reading order: the licence, the links on one wrapping row under a paper
+ * hairline, then the stamps.
  */
 .su-footer {
   display: block;
@@ -43,7 +44,7 @@
   align-items: start;
   display: grid;
   gap: var(--space-12);
-  grid-template-areas: 'marks' 'legal' 'links';
+  grid-template-areas: 'legal' 'links' 'marks';
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -58,6 +59,7 @@
 .su-footer__site {
   border-top: var(--bw-hairline) solid var(--color-paper-30);
   grid-area: links;
+  padding-block-start: var(--space-8);
 }
 
 .su-footer__links {
@@ -82,14 +84,17 @@
   .su-footer__site {
     border-top: 0;
     justify-self: end;
+    padding-block-start: 0;
   }
 
-  /* A short block, level with the licence's first line: narrow enough that
-     the site's five pages take two lines, so the stamps under them stay
-     within the licence's height (Jrvs). */
+  /* Short columns of two, level with the licence's first line: however many
+     pages there are (six with Install app), they take two lines, so the
+     stamps under them stay within the licence's height (Jrvs). */
   .su-footer__links {
     column-gap: var(--space-32);
-    max-inline-size: 13rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
     row-gap: var(--space-4);
   }
 
