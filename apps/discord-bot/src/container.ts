@@ -29,11 +29,11 @@
  * mapped onto blocks in exactly one place.
  */
 
-import { familyCredit } from '@srdtown/bot'
 import type { APIContainerComponent } from 'discord-api-types/v10'
 import { MessageFlags } from 'discord-api-types/v10'
 import type { V2Block, V2Button } from 'salvageunion-reference'
 import { toComponentsV2, truncate } from 'salvageunion-reference'
+import { familyCredit } from 'srdtown/bot'
 
 /**
  * Discord's Components V2 ceilings.

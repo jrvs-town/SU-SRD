@@ -1,5 +1,5 @@
 /**
- * The app's toast call, on the kit's toaster (`@srdtown/ui`'s `st-toaster`),
+ * The app's toast call, on the kit's toaster (`srdtown/ui`'s `st-toaster`),
  * held to one rule (chrome K5; r5 C3, r7 A4). One toast stands at a time: a
  * newer one replaces the older instead of stacking behind it (Ctrl+Z and the
  * Change Log still reach what an older Undo did). One with an action stays
@@ -12,7 +12,7 @@
  * only imports the kit's toaster when it makes one, so an island that merely
  * imports it ships nothing of the kit.
  */
-import type { StToaster, ToastAction, ToasterPosition, ToastTone } from '@srdtown/ui/toaster'
+import type { StToaster, ToastAction, ToasterPosition, ToastTone } from 'srdtown/ui/toaster'
 import { TOASTER_ICONS } from './toastIcons'
 
 /** How long a toast with an action stays. */
@@ -111,7 +111,7 @@ export function documentToaster(doc: Document = document): StToaster {
  * post makes a toaster and tries again; the posts waiting on this one are dropped.
  */
 function load(made: StToaster): Promise<void> {
-  const mine: Promise<void> = import('@srdtown/ui/toaster')
+  const mine: Promise<void> = import('srdtown/ui/toaster')
     .then(
       () => new Promise<void>((done) => setTimeout(done, settleMs)),
       () => {

@@ -3,7 +3,7 @@
  * element. `#training` needs an element of that id on its own page;
  * `/classes/hacker/#tree-hacking` needs one on that page. A link whose target
  * is missing changes the address and moves nothing, which no status check and
- * no dead-link scan (`@srdtown/astro`'s) can see.
+ * no dead-link scan (`srdtown/astro`'s) can see.
  *
  * Run over the built HTML, where a link actually holds or fails: by the build
  * (`./site`), so a site with a dead anchor never deploys, and by the

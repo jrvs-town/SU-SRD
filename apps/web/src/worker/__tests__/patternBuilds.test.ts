@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, spyOn, test } from 'bun:test'
-import { migrateRoom as migrate } from '@srdtown/worker/rooms'
+import { migrateRoom as migrate } from 'srdtown/worker/rooms'
 import { bunSql } from '../../rooms/__tests__/bunSql'
 import { seedShelf } from '../../rooms/account/__tests__/seedShelf'
 import { AccountRoomLogic } from '../../rooms/account/accountRoomLogic'

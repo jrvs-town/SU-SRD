@@ -6,7 +6,7 @@ import { POPUP_SURFACE } from '../atoms/popupSurface'
 
 /**
  * PopoverPanel — a trigger and the small panel it opens beside it: the kit's
- * `st-popover` (@srdtown/ui), drawn as SU's paper panel by default. Non-modal;
+ * `st-popover` (srdtown/ui), drawn as SU's paper panel by default. Non-modal;
  * Escape (wherever focus is), a press outside it or the trigger close it, and
  * Escape puts focus back on the trigger. The trigger gains `aria-expanded`;
  * the panel is a group named by `label`. It opens in the top layer, beside its
@@ -60,7 +60,7 @@ const DIALOG = '[role="dialog"], [role="alertdialog"], dialog'
 
 /** Loads the kit's element; a failed load (a stale deploy) is tried again on the next press. */
 function define(): Promise<unknown> {
-  return import('@srdtown/ui/popover').catch(() => undefined)
+  return import('srdtown/ui/popover').catch(() => undefined)
 }
 
 export function PopoverPanel({

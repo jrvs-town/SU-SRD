@@ -240,7 +240,7 @@ function useStampElements(marks: { current: HTMLElement | null }) {
     let timer: ReturnType<typeof setTimeout> | undefined
     const define = () => {
       timer = setTimeout(() => {
-        void import('@srdtown/ui/jrvs-works-stamp')
+        void import('srdtown/ui/jrvs-works-stamp')
         void import('@randsum/ui/rolls-by')
       }, STAMPS_SETTLE_MS)
     }
@@ -266,7 +266,7 @@ function useStampElements(marks: { current: HTMLElement | null }) {
 
 /**
  * The row's end: Rolls by RANDSUM (`@randsum/ui`) and then the JRVS.works stamp
- * (`@srdtown/ui`), the marks every JRVS.works site that rolls dice carries,
+ * (`srdtown/ui`), the marks every JRVS.works site that rolls dice carries,
  * then the "Powered by Salvage" mark. The stamps are shorter than the mark, so
  * the row is as tall as it was without them (`footer.css`). Each is a web
  * component in the band's text colour. A reference page's build fills their

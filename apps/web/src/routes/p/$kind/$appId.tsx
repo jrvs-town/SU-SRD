@@ -12,7 +12,7 @@ import { routesCopy } from '../../../messages/routes'
  * Addressed by the **app id**, not the row id, so the owner can build
  * this URL with no round trip and the Discord bot can build it from the `appId`
  * it is already sent. The segment is its short form, `<name>-<short id>`
- * (`@srdtown/core`'s `shareSegment`), or a full app id from an older link; the page
+ * (`srdtown`'s `shareSegment`), or a full app id from an older link; the page
  * replaces either with the thing's current short form once it resolves. The query is deliberately unauthenticated; what makes
  * that safe is that it serves nothing unless the owner set `publicRead`.
  *

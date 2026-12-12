@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { dumpRoom, loadRoom, migrateRoom } from '@srdtown/worker/rooms'
+import { dumpRoom, loadRoom, migrateRoom } from 'srdtown/worker/rooms'
 import { table } from '../game/__tests__/harness'
 import { ACCOUNT_ROOM, GAME_ROOM } from '../schemas'
 import { bunSql } from './bunSql'

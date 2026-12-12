@@ -1,6 +1,6 @@
 /**
  * Error reporting for the Cloudflare Workers, and the endpoint that brings the
- * browser's errors into them: the SRD.town kit's `@srdtown/worker/errors`.
+ * browser's errors into them: the SRD.town kit's `srdtown/worker/errors`.
  *
  * Workers Issues is the error tracker. Every Worker turns on
  * `observability.issues` (`wrangler.jsonc`), which records an uncaught
@@ -15,5 +15,5 @@
  * strips a page's query and hash from every URL in a report, clips each field,
  * and never lets a failing rate limiter turn a report into a `5xx`.
  */
-export type { RateLimiter } from '@srdtown/worker/errors'
-export { ERROR_REPORT_PATH, handleErrorReport, reportError } from '@srdtown/worker/errors'
+export type { RateLimiter } from 'srdtown/worker/errors'
+export { ERROR_REPORT_PATH, handleErrorReport, reportError } from 'srdtown/worker/errors'

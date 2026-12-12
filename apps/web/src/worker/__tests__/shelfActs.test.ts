@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, test } from 'bun:test'
-import { migrateRoom as migrate } from '@srdtown/worker/rooms'
+import { migrateRoom as migrate } from 'srdtown/worker/rooms'
 import { bunSql } from '../../rooms/__tests__/bunSql'
 import { AccountRoomLogic } from '../../rooms/account/accountRoomLogic'
 import { AT, bodies, PLAYER, stubApplyOp } from '../../rooms/game/__tests__/harness'

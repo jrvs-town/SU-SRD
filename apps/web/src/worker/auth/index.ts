@@ -1,5 +1,5 @@
 /**
- * Sign-in, on the site Worker: the kit's `createAuth` (`@srdtown/worker/auth`),
+ * Sign-in, on the site Worker: the kit's `createAuth` (`srdtown/worker/auth`),
  * set up for salvageunion.io. Accounts and sessions live in the shared D1
  * database (`apps/web/migrations/0007_sign_in.sql`), the session in an
  * HttpOnly `su_session` cookie.
@@ -27,16 +27,16 @@
  * nothing another host could use.
  */
 
-import type { Auth, Identity as KitIdentity } from '@srdtown/worker/auth'
-import { createAuth } from '@srdtown/worker/auth'
-import type { Sql } from '@srdtown/worker/d1'
-import { d1Sql } from '@srdtown/worker/d1'
 import { APP_BASE } from 'game-domain/appAddress'
+import type { Auth, Identity as KitIdentity } from 'srdtown/worker/auth'
+import { createAuth } from 'srdtown/worker/auth'
+import type { Sql } from 'srdtown/worker/d1'
+import { d1Sql } from 'srdtown/worker/d1'
 import { AUTH_PATHS } from '../../lib/auth/paths'
 import { SIGN_IN_FAILED } from '../../lib/auth/signInMark'
 import type { SharedDb } from '../shared/db'
 
-export { discordAvatar } from '@srdtown/worker/auth'
+export { discordAvatar } from 'srdtown/worker/auth'
 
 /** A Worker Preview of su-srd (`<alias>-su-srd.alxjrvs.workers.dev`): the only hosts a callback hands a code on to. */
 const PREVIEW_SUFFIX = '-su-srd.alxjrvs.workers.dev'

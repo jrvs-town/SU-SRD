@@ -14,7 +14,7 @@
     "test": "bun test --parallel=4 --no-isolate"
   },
   "dependencies": {
-    "@srdtown/core": "catalog:",
-    "salvageunion-reference": "workspace:*"
+    "salvageunion-reference": "workspace:*",
+    "srdtown": "catalog:"
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Where SU's rules extract is, on the kit's `@srdtown/rules`: `$RULES_EXTRACT_DIR` when it
+ * Where SU's rules extract is, on the kit's `srdtown/rules`: `$RULES_EXTRACT_DIR` when it
  * exists, this checkout's `rules/extracted`, the main checkout's, or a sibling
  * `su-rules/extracted` (a cloud session that attached the private repo). The extract is written by
  * `bun run rules:extract` (PDFs in `rules/`), or in su-rules by
@@ -9,10 +9,10 @@
 
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { findExtractDir as kitFindExtractDir } from '@srdtown/rules'
+import { findExtractDir as kitFindExtractDir } from 'srdtown/rules'
 
-export type { Layer } from '@srdtown/rules'
-export { LAYER_DIR } from '@srdtown/rules'
+export type { Layer } from 'srdtown/rules'
+export { LAYER_DIR } from 'srdtown/rules'
 
 const REPO = join(import.meta.dir, '..')
 

@@ -11,7 +11,7 @@ export type Env = AppEnv &
   CronEnv & {
     /** Caps error reports per address (`wrangler.jsonc`); absent in a Preview. */
     ERROR_REPORT_LIMIT?: RateLimiter
-    /** The shared D1 database; sign-in keeps accounts and sessions there (`@srdtown/worker/auth`). */
+    /** The shared D1 database; sign-in keeps accounts and sessions there (`srdtown/worker/auth`). */
     SHARED: SharedDb
     /** The Discord application's OAuth client, secrets both. Unset, sign-in answers 503. */
     DISCORD_CLIENT_ID?: string

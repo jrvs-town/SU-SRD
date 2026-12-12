@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * workers-builds — the commands that build and deploy our two Workers
- * (ADR-033 §4), on the kit's `@srdtown/gates/workers-builds`. `deploy.yml`
+ * (ADR-033 §4), on the kit's `srdtown/gates/workers-builds`. `deploy.yml`
  * (the shared Deploy from jrvs-works/ci) calls them once CI is green, naming
  * the branch and commit as `WORKERS_CI_BRANCH` and `WORKERS_CI_COMMIT_SHA`
  * (Cloudflare Workers Builds' names, from when it ran them), so what a deploy
@@ -33,7 +33,7 @@
  */
 
 import { join, resolve } from 'node:path'
-import type { BuildEnv, Shell } from '@srdtown/gates/workers-builds'
+import type { BuildEnv, Shell } from 'srdtown/gates/workers-builds'
 import {
   branchOf,
   commitOf,
@@ -43,7 +43,7 @@ import {
   nodeShell,
   onlyOn,
   workersBuilds,
-} from '@srdtown/gates/workers-builds'
+} from 'srdtown/gates/workers-builds'
 
 export type { Shell }
 

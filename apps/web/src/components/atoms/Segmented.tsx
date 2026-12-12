@@ -20,7 +20,7 @@ import { DISABLED, FOCUS_RING } from './interaction'
  * five ways. No option's label is cut to "…" (C5): a long row wraps
  * (`wrap`) or scrolls, never ellipsizes.
  *
- * @srdtown/ui's `st-segmented` around this site's own buttons: the element is
+ * srdtown/ui's `st-segmented` around this site's own buttons: the element is
  * the group, named by `label` (`role="group"`, written here too, so a page
  * that never loads its script still has it), and a screen reader hears the
  * group's name before its options. The element's script loads after the
@@ -58,7 +58,7 @@ export function Segmented({
   style?: CSSProperties
 }) {
   useEffect(() => {
-    import('@srdtown/ui/segmented').catch(() => undefined)
+    import('srdtown/ui/segmented').catch(() => undefined)
   }, [])
 
   return createElement(

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
-import { migrateRoom as migrate } from '@srdtown/worker/rooms'
 import { BOT_RELAY_POST_ROLL_PATH, relayUrl } from 'game-domain/botWire'
 import { applyOp } from 'game-domain/ops/applyOp'
+import { migrateRoom as migrate } from 'srdtown/worker/rooms'
 import { pilotFixture } from '../../../components/__tests__/fixtures'
 import { bunSql } from '../../../rooms/__tests__/bunSql'
 import type { GameActName } from '../../../rooms/game/acts'

@@ -11,7 +11,7 @@ type TooltipProps = {
 
 /**
  * Tooltip — a few words over a value on hover and keyboard focus: the kit's
- * `st-tooltip` (@srdtown/ui), whose bubble opens in the top layer so a card
+ * `st-tooltip` (srdtown/ui), whose bubble opens in the top layer so a card
  * never clips it, drawn as SU's ink popup by `.su-tooltip`
  * (styles/partials/tooltip.css). It also sets the words as the content's
  * accessible description.
@@ -25,7 +25,7 @@ export function Tooltip({ children, content }: TooltipProps) {
   const insidePeek = useContext(InsidePeekContext)
   useEffect(() => {
     // A chunk that fails to load (a stale deploy) leaves the value plain.
-    if (!insidePeek) import('@srdtown/ui/tooltip').catch(() => undefined)
+    if (!insidePeek) import('srdtown/ui/tooltip').catch(() => undefined)
   }, [insidePeek])
   if (insidePeek) return <>{children}</>
   const trigger: ReactElement = isValidElement(children) ? children : <span>{children}</span>

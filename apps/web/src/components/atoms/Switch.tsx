@@ -4,7 +4,7 @@ import { createElement, useEffect, useRef } from 'react'
 /**
  * SWITCH — a setting that is on or off, drawn as one: a track whose block
  * slides to the right and fills ink when on. The kit's `st-switch`
- * (@srdtown/ui), drawn in SU's look by `.su-switch` (styles/partials/switch.css);
+ * (srdtown/ui), drawn in SU's look by `.su-switch` (styles/partials/switch.css);
  * its words, beside the track, never change.
  *
  * Controlled: a press asks `onChange` for the other state and the switch stays
@@ -36,7 +36,7 @@ export function Switch({
   asked.current = { checked, onChange }
 
   useEffect(() => {
-    import('@srdtown/ui/switch').catch(() => undefined)
+    import('srdtown/ui/switch').catch(() => undefined)
   }, [])
 
   useEffect(() => {

@@ -3,7 +3,7 @@
  * of the /bot page's `st-discord-reply` pictures (`reference/DiscordReply.tsx`),
  * and those of every citation line (`st-citation`, `atoms/CiteLine.tsx`).
  *
- * The site `Footer` draws the JRVS.works stamp (`@srdtown/ui`) and Rolls by
+ * The site `Footer` draws the JRVS.works stamp (`srdtown/ui`) and Rolls by
  * RANDSUM (`@randsum/ui`) as their React wrappers, which render each element's
  * bare tag. A reference page loads no script for its footer, so this writes
  * each tag's shadow root into the page (Declarative Shadow DOM, the kits' own
@@ -12,7 +12,7 @@
  */
 
 import { renderToString as renderRandsum } from '@randsum/ui/ssr'
-import { renderToString as renderSrdTown } from '@srdtown/ui/ssr'
+import { renderToString as renderSrdTown } from 'srdtown/ui/ssr'
 
 /**
  * A kit tag as React renders it: the element, its attributes, nothing inside.

@@ -1,5 +1,5 @@
 /**
- * NO DEAD LINKS. `@srdtown/astro` scans every page the build wrote; this
+ * NO DEAD LINKS. `srdtown/astro` scans every page the build wrote; this
  * suite covers the part it asks the site, which app paths open a page, against
  * the app's real route tree.
  */

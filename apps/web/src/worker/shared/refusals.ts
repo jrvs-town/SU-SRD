@@ -4,7 +4,7 @@
  * own, as the rooms keep theirs.
  */
 
-import { activityOrigin } from '@srdtown/worker/auth'
+import { activityOrigin } from 'srdtown/worker/auth'
 
 export const REFUSALS = {
   signIn: 'Sign in first',

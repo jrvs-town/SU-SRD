@@ -18,7 +18,7 @@ const PLAIN = { display: 'inline' } satisfies CSSProperties
 
 /**
  * A foot's citation line (`citeLine`), each `//` between two printings in
- * bold so the books read apart (ruleset Source 2): `@srdtown/ui`'s
+ * bold so the books read apart (ruleset Source 2): `srdtown/ui`'s
  * `st-citation` as a line of printings. The printings are this site's own
  * children (a link routes as the site's do), one per `printing-N` slot; the
  * element sets the bold `//` between them. The site's own `//` spans stay as
@@ -38,7 +38,7 @@ export function CiteLine({
 }) {
   useEffect(() => {
     // The class is used, so no bundler drops the module that defines it.
-    import('@srdtown/ui/citation').then(({ StCitation }) => StCitation).catch(() => undefined)
+    import('srdtown/ui/citation').then(({ StCitation }) => StCitation).catch(() => undefined)
   }, [])
 
   const parts = text.split(CITE_SEPARATOR)

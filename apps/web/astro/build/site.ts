@@ -5,7 +5,7 @@
  * `./genNavCatalog`, before Astro starts): SalvageUnion.io's own refusals,
  * which keep a broken build from looking like a finished one, the app's
  * public pages, and the service worker over the site, since its precache
- * needs the home page. `@srdtown/astro` runs after this: its refusals (dead
+ * needs the home page. `srdtown/astro` runs after this: its refusals (dead
  * links, UUID links, an unstyled home page) and the sitemap, which the
  * service worker does not precache.
  */
@@ -13,8 +13,8 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { BuildRefusal } from '@srdtown/astro'
 import type { AstroIntegration } from 'astro'
+import { BuildRefusal } from 'srdtown/astro'
 import type { VitePluginPWAAPI } from 'vite-plugin-pwa'
 import { writePublicPages } from './appPlugins'
 import { assertUrlSafeAssets } from './assetNames'

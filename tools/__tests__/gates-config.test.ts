@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
-import { parseArgs, selectChecks, UsageError } from '@srdtown/gates'
+import { parseArgs, selectChecks, UsageError } from 'srdtown/gates'
 import config, { CHECKS } from '../../gates.config'
 
 /**
  * `gates.config.ts` is the one list of gates that `bun run check`, pre-push
- * and CI all run, through the kit's runner (`@srdtown/gates`, which tests its
+ * and CI all run, through the kit's runner (`srdtown/gates`, which tests its
  * own semantics). These pin this repo's selection: a check dropped from a
  * profile is a check some path silently stops running.
  */

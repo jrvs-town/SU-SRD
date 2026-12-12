@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { migrateRoom as migrate } from '@srdtown/worker/rooms'
+import { migrateRoom as migrate } from 'srdtown/worker/rooms'
 import { seedShelf } from '../account/__tests__/seedShelf'
 import { AccountRoomLogic } from '../account/accountRoomLogic'
 import {

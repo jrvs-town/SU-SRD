@@ -3,7 +3,7 @@
  * objects, so everything here is unit-testable.
  */
 
-import { familyCredit } from '@srdtown/bot'
+import { familyCredit } from 'srdtown/bot'
 
 /**
  * Attribution carried by every roll surface: the JRVS.works family's credit

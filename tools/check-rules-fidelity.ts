@@ -49,7 +49,7 @@
  *
  * ## Matching
  *
- * Each book is read in two text layers (written by `srdtown-rules extract`): poppler's
+ * Each book is read in two text layers (written by `srdtown rules extract`): poppler's
  * reading order, and content-stream order (`-raw`), which keeps a paragraph
  * whole where the reading order interleaves two columns, a sidebar or a stat
  * line into it. A string is searched near its cited page in every layer at

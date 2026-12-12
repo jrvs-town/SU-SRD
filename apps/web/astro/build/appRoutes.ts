@@ -1,6 +1,6 @@
 /**
  * Which paths the app answers, for the build's dead-link refusal
- * (`@srdtown/astro`'s `refuse.deadLinks.onDemand`). The Worker has a
+ * (`srdtown/astro`'s `refuse.deadLinks.onDemand`). The Worker has a
  * catch-all route, and the app's shell answers every path under its base with
  * a 200 and draws its own Page Not Found, so a dead app link passes any route
  * pattern or status check; only the app's route tree can tell.

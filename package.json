@@ -1,7 +1,7 @@
 {
   "name": "susrd",
   "private": true,
-  "version": "4.26.26",
+  "version": "4.26.27",
   "type": "module",
   "packageManager": "bun@1.4.2",
   "license": "https://leyline.press/pages/salvage-union-open-game-licence-1-0b",
@@ -16,16 +16,14 @@
       "@base-ui/react": "1.6.0",
       "@randsum/games": "6.0.0",
       "@randsum/roller": "5.1.0",
-      "@srdtown/api": "0.19.0",
-      "@srdtown/core": "0.17.0",
-      "@srdtown/worker": "0.15.1",
       "@fontsource/barlow": "5.3.0",
       "@fontsource/barlow-semi-condensed": "5.3.0",
       "@fontsource/caveat": "5.3.0",
       "lucide-react": "1.33.0",
       "react": "19.2.8",
       "react-dom": "19.2.8",
-      "sharp": "0.35.5"
+      "sharp": "0.35.5",
+      "srdtown": "1.0.0"
     }
   },
   "overrides": {
@@ -64,7 +62,6 @@
     "@biomejs/biome": "2.5.10",
     "@cloudflare/workers-types": "5.20261001.1",
     "@playwright/test": "1.62.1",
-    "@srdtown/gates": "0.15.0",
     "@types/node": "26.2.0",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
@@ -73,6 +70,7 @@
     "knip": "6.32.2",
     "lefthook": "2.1.10",
     "salvageunion-reference": "workspace:*",
+    "srdtown": "catalog:",
     "typescript": "7.0.2",
     "wrangler": "4.147.0"
   },
@@ -87,7 +85,7 @@
     "deploy-commands:global": "bun --filter discord-bot deploy-commands:global",
     "brand": "bun --filter web brand",
     "brand:discord": "bun --filter web brand:discord",
-    "rules:extract": "bun tools/node_modules/.bin/srdtown-rules extract",
+    "rules:extract": "bun tools/node_modules/.bin/srdtown rules extract",
     "rules:find": "bun tools/rules-find.ts",
     "typecheck": "ref-generate && tsc -b . apps/web apps/web/workerd apps/discord-bot",
     "lint": "biome lint .",
@@ -96,8 +94,8 @@
     "test:coverage": "bun tools/run-coverage.ts",
     "e2e": "bun --filter web e2e",
     "knip": "knip",
-    "check": "bun node_modules/.bin/srdtown-gates",
-    "check:fast": "bun node_modules/.bin/srdtown-gates --profile=fast",
+    "check": "bun node_modules/.bin/srdtown gates",
+    "check:fast": "bun node_modules/.bin/srdtown gates --profile=fast",
     "audit": "bun audit",
     "stamp": "review-stamp stamp",
     "rules:fidelity": "bun tools/check-rules-fidelity.ts",

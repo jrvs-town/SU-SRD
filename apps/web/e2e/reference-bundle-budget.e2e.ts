@@ -109,7 +109,7 @@ test.describe('bundle-size budget', { tag: '@pr' }, () => {
     // Auth's. Measured 26,912 once a browser tab stopped fetching the
     // offline warm's chunk (only an installed app loads it), with the page
     // script's search-arrival focus (r8 G3). Measured 27,798 before the foot's
-    // install offer moved onto the kit (`@srdtown/ui`, `runtime/installKit.ts`):
+    // install offer moved onto the kit (`srdtown/ui`, `runtime/installKit.ts`):
     // the page script's import of it names a chunk list, 171 bytes more,
     // 27,969; the owner raised the ratchet to 28,000 for it. Measured 27,997
     // once a Mini's chip fit reads through a kit button to the button it

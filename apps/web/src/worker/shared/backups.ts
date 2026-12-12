@@ -11,8 +11,8 @@
  * Game it lists or that has a member.
  */
 
-import type { RoomDump } from '@srdtown/worker/rooms'
-import { isEmptyDump } from '@srdtown/worker/rooms'
+import type { RoomDump } from 'srdtown/worker/rooms'
+import { isEmptyDump } from 'srdtown/worker/rooms'
 import { reportError } from '../errorReports'
 import type { SharedDb } from './db'
 

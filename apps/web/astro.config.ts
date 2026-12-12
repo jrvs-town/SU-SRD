@@ -9,10 +9,10 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import cloudflare from '@astrojs/cloudflare'
 import react from '@astrojs/react'
-import srdtown from '@srdtown/astro'
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite'
 import { defineConfig } from 'astro/config'
 import { CHECKOUT_HEADER, CHECKOUT_ROOT, portFor } from 'gates/ports'
+import srdtown from 'srdtown/astro'
 import type { Plugin } from 'vite'
 import type { VitePluginPWAAPI } from 'vite-plugin-pwa'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -137,8 +137,8 @@ export default defineConfig({
     devWorker(),
     site({ pwa: pwaApi, appAnswers: APP_ANSWERS }),
     // The sitemap, `/api/info.json` (from `astro/build/game.ts`) and the
-    // build's refusals (`@srdtown/astro`), after `site` so they read the pages
-    // as they deploy. `llms.txt` is the site's own endpoint, on `@srdtown/api`.
+    // build's refusals (`srdtown/astro`), after `site` so they read the pages
+    // as they deploy. `llms.txt` is the site's own endpoint, on `srdtown/api`.
     srdtown({
       // The game config at this build's origin (a preview's, or salvageunion.io).
       game: { ...GAME, site: SITE_URL },

@@ -4,7 +4,7 @@
  * sonner's (MIT, © Emil Kowalski), which drew SU's toasts before the kit's
  * toaster did, so a toast reads as it did.
  */
-import type { ToasterIcons } from '@srdtown/ui/toaster'
+import type { ToasterIcons } from 'srdtown/ui/toaster'
 
 const solid = (viewBox: string, d: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="currentColor" height="20" width="20" aria-hidden="true"><path fill-rule="evenodd" d="${d}" clip-rule="evenodd"/></svg>`

@@ -29,7 +29,7 @@
  *     (`./miss.ts`).
  */
 
-import { d1Sql } from '@srdtown/worker/d1'
+import { d1Sql } from 'srdtown/worker/d1'
 import {
   accountSocketPath,
   gameOfSocketPath,

@@ -27,7 +27,7 @@ export function dialogLoader(importDialog: () => Promise<{ StDialog?: unknown }>
   }
 }
 
-export const kitDialog: DialogLoader = dialogLoader(() => import('@srdtown/ui/dialog'))
+export const kitDialog: DialogLoader = dialogLoader(() => import('srdtown/ui/dialog'))
 
 export const dialogDefined = (): boolean =>
   typeof customElements !== 'undefined' && customElements.get('st-dialog') !== undefined
