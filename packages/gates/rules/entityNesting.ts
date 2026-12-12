@@ -221,16 +221,44 @@ function pagePresentation(element: Node): boolean {
 
 /**
  * A dialog or popup draws at level 0 again, wherever it is opened from: what
- * sits in a `*.Portal`, or in a component that portals its children
- * (`ModalShell`), is not inside the entity that opened it.
+ * sits in a `*.Portal` or a dialog's `createPortal(…)`, or in a component
+ * that portals its children (`ModalShell`), is not inside the entity that
+ * opened it.
  */
 function portalled(element: Node, portals: ReadonlySet<string>): boolean {
   const name = elementName(element)
   return /(^|\.)Portal$/.test(name) || portals.has(name)
 }
 
+/** A `createPortal(…)` call. */
+const portalCall = (node: Node): boolean =>
+  node.type === 'CallExpression' && isNode(node.callee) && node.callee.name === 'createPortal'
+
+const DIALOG_TAGS: ReadonlySet<string> = new Set(['dialog', 'st-dialog'])
+
+/**
+ * A `createPortal(…)` of a dialog (`<dialog>`, or `createElement('st-dialog', …)`
+ * as ModalShell draws it): its content is level 0. A portal into an in-page
+ * slot (a sheet's aside) is not a dialog, and stays inside its entity.
+ */
+function dialogPortalCall(node: Node): boolean {
+  if (!portalCall(node) || !Array.isArray(node.arguments)) return false
+  const drawn = node.arguments[0]
+  if (!isNode(drawn)) return false
+  if (drawn.type === 'JSXElement') return DIALOG_TAGS.has(elementName(drawn))
+  if (drawn.type !== 'CallExpression' || !isNode(drawn.callee) || !Array.isArray(drawn.arguments))
+    return false
+  const tag = drawn.arguments[0]
+  return (
+    drawn.callee.name === 'createElement' &&
+    isNode(tag) &&
+    typeof tag.value === 'string' &&
+    DIALOG_TAGS.has(tag.value)
+  )
+}
+
 const inPortal = (ancestors: readonly Node[], portals: ReadonlySet<string>) =>
-  ancestors.some((a) => a.type === 'JSXElement' && portalled(a, portals))
+  ancestors.some((a) => (a.type === 'JSXElement' && portalled(a, portals)) || dialogPortalCall(a))
 
 /** Components that draw a `*.Portal` or call `createPortal`: the dialogs and popups. */
 function portalComponents(c: Corpus): Set<string> {
@@ -238,10 +266,7 @@ function portalComponents(c: Corpus): Set<string> {
   for (const file of c.files) {
     walk(file.program, (node, ancestors) => {
       const portal =
-        (node.type === 'JSXElement' && /(^|\.)Portal$/.test(elementName(node))) ||
-        (node.type === 'CallExpression' &&
-          isNode(node.callee) &&
-          node.callee.name === 'createPortal')
+        (node.type === 'JSXElement' && /(^|\.)Portal$/.test(elementName(node))) || portalCall(node)
       const component = portal ? componentOf(ancestors) : null
       if (component) out.add(component)
       return undefined

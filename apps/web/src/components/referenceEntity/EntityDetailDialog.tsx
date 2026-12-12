@@ -1,4 +1,3 @@
-import { Dialog } from '@base-ui/react/dialog'
 import type { CSSProperties, ElementType, ReactNode } from 'react'
 import type { RefEntity, RefMetaEntity, RefObjectAnyPattern } from 'salvageunion-reference'
 import { resolveProvenance, toEntityModel } from 'salvageunion-reference'
@@ -11,6 +10,7 @@ import { ChapterBand } from '../atoms/ChapterBand'
 import { CloseButton } from '../atoms/CloseButton'
 import type { ChapterTone } from '../atoms/chapterBandColor'
 import { CHAPTER_BAND_COLOR } from '../atoms/chapterBandColor'
+import { DialogClose, DialogTitle } from '../containers/dialogParts'
 import { ModalShell } from '../containers/ModalShell'
 import { KindLabel } from '../entity'
 import { useReferenceLinks } from '../entity/entitySurfaceContext'
@@ -110,7 +110,7 @@ export function EntityDetailPage({
   entity,
   pattern,
   title,
-  titleAs = Dialog.Title,
+  titleAs = DialogTitle,
   titleSize,
   credit,
   children,
@@ -221,7 +221,7 @@ export function EntityDetailDialog({
         <div style={{ position: 'relative' }}>
           {/* The SRD black stamp: CloseButton's ink stamp, with a paper edge
               so it reads off the band it straddles. */}
-          <Dialog.Close render={<CloseButton look="stamp" style={closeStyle} />} />
+          <DialogClose render={<CloseButton look="stamp" style={closeStyle} />} />
           <article style={pageStyle}>
             <EntityDetailPage entity={entity} pattern={pattern} title={title}>
               {children}

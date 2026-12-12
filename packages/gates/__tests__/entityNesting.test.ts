@@ -151,7 +151,7 @@ describe('no-titled-box (N5)', () => {
     ])
   })
 
-  test('a slot passes on a Page, through a dialog, and for a box drawn only on a Page', () => {
+  test('a slot passes on a Page, through a dialog, and for a box drawn only on a Page; not through an in-page portal', () => {
     const files = {
       ...titled,
       [`${CARD}/DamagedEffectCallout.tsx`]:
@@ -160,11 +160,22 @@ describe('no-titled-box (N5)', () => {
         'export function Sections({ onPage }) {\n  return <DamagedEffectCallout onPage={onPage} />\n}\n',
       [`${C}/sheet/Picker.tsx`]:
         'export function Picker() {\n  return <ModalShell><Inset /></ModalShell>\n}\n',
+      // A dialog drawn through `createPortal` (as the kit-driven ModalShell is).
+      [`${C}/sheet/Sheet.tsx`]:
+        'export function Sheet() {\n  return createPortal(<dialog><TitledBox /></dialog>, document.body)\n}\n',
+      [`${C}/sheet/Opener.tsx`]: 'export function Opener() {\n  return <div><Sheet /></div>\n}\n',
+      // A portal into an in-page slot is no dialog: its titled box stays in the entity.
+      [`${C}/sheet/Aside.tsx`]:
+        'export function Aside({ slot }) {\n  return createPortal(<TitledBox />, slot)\n}\n',
+      [`${C}/sheet/AsideOpener.tsx`]:
+        'export function AsideOpener() {\n  return <div><Aside /></div>\n}\n',
       [`${C}/sheet/Cards.tsx`]: [
         'export function Cards() {',
         '  return <>',
         '    <ReferenceEntityCard presentation="page" afterExtraContent={<Inset />} />',
         '    <ReferenceEntityCard expand={<Picker />} />',
+        '    <ReferenceEntityCard expand={<Opener />} />',
+        '    <ReferenceEntityCard expand={<AsideOpener />} />',
         '    <ReferenceEntityCard expand={<><DamagedEffectCallout /><Sections /></>} />',
         '    <ReferenceEntityCard expand={<DamagedEffectCallout onPage />} />',
         '  </>',
@@ -172,7 +183,8 @@ describe('no-titled-box (N5)', () => {
       ].join('\n'),
     }
     expect(found('no-titled-box', files)).toEqual([
-      `${C}/sheet/Cards.tsx:6 DamagedEffectCallout, which draws a titled box in <ReferenceEntityCard>'s \`expand\` slot`,
+      `${C}/sheet/Cards.tsx:6 AsideOpener, which draws a titled box in <ReferenceEntityCard>'s \`expand\` slot`,
+      `${C}/sheet/Cards.tsx:8 DamagedEffectCallout, which draws a titled box in <ReferenceEntityCard>'s \`expand\` slot`,
     ])
   })
 })

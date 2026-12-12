@@ -127,9 +127,11 @@ describe('ConfirmDialog — answering it', () => {
     expect(state()).toBe('closed')
   })
 
-  test('Escape cancels too', () => {
+  test('Escape cancels too', async () => {
     let ran = 0
     render(<Harness onConfirm={() => void ran++} />)
+    // The kit opens it (and starts listening for Escape) in its first update.
+    await act(async () => {})
 
     fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' })
     expect(ran).toBe(0)

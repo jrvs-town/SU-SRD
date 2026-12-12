@@ -1,11 +1,24 @@
-import { AlertDialog } from '@base-ui/react/alert-dialog'
-import { Dialog } from '@base-ui/react/dialog'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
+import {
+  createElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import { createPortal } from 'react-dom'
 import { color, fontSize, layer, space } from '../../design/tokens'
 import { CloseButton } from '../atoms/CloseButton'
 import { capsLabel } from '../atoms/capsLabel'
 import { paintFor } from '../entity'
 import { useEntitySurface } from '../entity/entitySurfaceContext'
+import { PEEK_POPUP_ATTRIBUTE } from '../entity/peekController'
+import { DialogPartsContext, OverlayRootContext } from './dialogContext'
+import { dialogDefined, kitDialog } from './dialogLoader'
+import { DialogClose, DialogDescription, DialogTitle } from './dialogParts'
 import { TitledBox } from './TitledBox'
 
 type ModalShellProps = {
@@ -17,13 +30,13 @@ type ModalShellProps = {
    * sr-only accessibility description, read after the title; unset, none (the
    * title is said once, r6 F8).
    *
-   * `null` means the children render a VISIBLE `Dialog.Description` of their
+   * `null` means the children render a VISIBLE `DialogDescription` of their
    * own, so the popup is described by the text the reader actually sees rather
    * than by a hidden restatement of it — `ConfirmDialog`'s body does this.
    */
   description?: string | null
   /**
-   * The (bare) children render a VISIBLE `Dialog.Title` of their own, so the
+   * The (bare) children render a VISIBLE `DialogTitle` of their own, so the
    * popup is named by the heading the reader sees rather than by a hidden
    * restatement of it; `title` is then not rendered. The detail dialog's
    * band does this (`EntityDetailDialog`), as `ConfirmDialog` does with
@@ -31,10 +44,10 @@ type ModalShellProps = {
    */
   ownTitle?: boolean
   /**
-   * `'alertdialog'` renders Base UI's AlertDialog instead of Dialog:
-   * `role="alertdialog"`, and a backdrop click does NOT dismiss it (Escape and
-   * the × still do), because a confirm has to be answered rather than clicked
-   * past. Reach for it through `ConfirmDialog`, not directly.
+   * `'alertdialog'`: `role="alertdialog"`, and a backdrop click does NOT
+   * dismiss it (Escape and the × still do), because a confirm has to be
+   * answered rather than clicked past (the kit's `alert`). Reach for it
+   * through `ConfirmDialog`, not directly.
    */
   role?: 'dialog' | 'alertdialog'
   /**
@@ -51,7 +64,7 @@ type ModalShellProps = {
    */
   width?: DialogWidth
   align?: 'center' | 'top'
-  /** Element to focus when the dialog opens (defaults to base-ui's first
+  /** Element to focus when the dialog opens (defaults to the first
    *  tabbable — the header close button). Pass a ref for input-first dialogs
    *  like search. */
   initialFocus?: RefObject<HTMLElement | null>
@@ -72,8 +85,8 @@ type ModalShellProps = {
    * which must stay inside it.
    */
   container?: RefObject<HTMLElement | null>
-  /** Element to focus when the dialog closes (defaults to base-ui's: the
-   *  trigger, or whatever held focus before it opened). */
+  /** Element to focus when the dialog closes (defaults to whatever held
+   *  focus before it opened, the trigger). */
   finalFocus?: RefObject<HTMLElement | null>
   children?: ReactNode
 }
@@ -88,20 +101,33 @@ const CONTAINED_POPUP = {
   position: 'absolute',
   inset: 0,
   zIndex: layer.overlay,
+  width: 'auto',
+  height: 'auto',
+  maxWidth: 'none',
+  maxHeight: 'none',
   outline: 'none',
 } satisfies CSSProperties
 
-/** The default popup: a fit-height box centred over the scrim. */
+/** The default popup: a fit-height box centred over the scrim (`::backdrop`, `.su-modal`). */
 const POPUP = {
   position: 'fixed',
   inset: 0,
-  zIndex: layer.overlay,
   height: 'fit-content',
   maxHeight: 'calc(100dvh - 4rem)',
   width: '100%',
   backgroundColor: 'transparent',
   outline: 'none',
 } satisfies CSSProperties
+
+/** An overlay a shell's own content opened in it: a press outside it closes that, not the shell. */
+const OVERLAY_IN_DIALOG = `[role="menu"], [${PEEK_POPUP_ATTRIBUTE}]`
+
+type StDialogLike = HTMLElement & {
+  open?: boolean
+  initialFocus?: HTMLElement | null | undefined
+  returnFocus?: HTMLElement | null | undefined
+  updateComplete?: Promise<unknown>
+}
 
 /**
  * The subtitle: a line of the paper under the cut-out, in the head's
@@ -146,6 +172,85 @@ export function ModalShell({
   const paint = paintFor(tone === 'danger' ? 'status-bad' : 'pilot', {
     texture: surface.texture,
   })
+  const titleId = useId()
+  const descriptionId = useId()
+  const host = useRef<StDialogLike | null>(null)
+  // The host element as state too: the close listener follows it when React
+  // makes a new one (a contained shell's container arriving).
+  const [hostElement, setHostElement] = useState<StDialogLike | null>(null)
+  const hostRef = useCallback((element: StDialogLike | null) => {
+    host.current = element
+    setHostElement(element)
+  }, [])
+  const [ready, setReady] = useState(dialogDefined)
+  // A contained shell passes on the overlay root around it (a modal it sits in).
+  const outerRoot = useContext(OverlayRootContext)
+  // The open <dialog>, for overlays opened inside a modal one (`useOverlayRoot`).
+  const [dialog, setDialog] = useState<HTMLDialogElement | null>(null)
+  const ask = useRef(onOpenChange)
+  ask.current = onOpenChange
+
+  // The kit reads where focus starts and goes back to as it opens and closes:
+  // set before it can open (a layout effect runs before Lit's first update).
+  useLayoutEffect(() => {
+    const element = host.current
+    if (element === null) return
+    element.initialFocus = initialFocus?.current ?? undefined
+    element.returnFocus = finalFocus?.current ?? undefined
+  })
+
+  // The kit's dialog loads as the first shell mounts (closed, mostly, so it is
+  // there by the time one opens); a shell renders nothing until it is
+  // defined, never a plain box in the page. Asks again as it opens: a load
+  // that failed is retried when someone wants the dialog.
+  useEffect(() => {
+    if (ready || (open === false && kitDialog.asked())) return
+    let live = true
+    void kitDialog.load().then((defined) => {
+      if (live && defined) setReady(true)
+    })
+    return () => {
+      live = false
+    }
+  }, [ready, open])
+
+  // The kit asks to close it (Escape, a press on the backdrop or outside, a
+  // dialog form); the owner says. An Escape something inside already handled
+  // (`preventDefault`: an inline edit cancelling, a Peek, a menu) never asks.
+  useEffect(() => {
+    const element = hostElement
+    if (element === null || !open) return
+    // A press that closes a menu or Peek opened inside the dialog closes only
+    // that, as it did when they shared Base UI's floating tree.
+    let overlayWasOpen = false
+    const pressing = () => {
+      overlayWasOpen = element.querySelector(OVERLAY_IN_DIALOG) !== null
+    }
+    const closing = (event: Event) => {
+      const reason = (event as CustomEvent<{ reason?: string }>).detail?.reason
+      if (reason === 'backdrop' && overlayWasOpen) return
+      ask.current(false)
+      // A close the browser made and could not take back (Android's back
+      // gesture) leaves the <dialog> shut; an owner that kept it open (a
+      // confirm whose action runs) gets it shown again.
+      setTimeout(() => {
+        const shown = element.querySelector(':scope > dialog')
+        if (!element.isConnected || !(shown instanceof HTMLDialogElement) || shown.open) return
+        element.open = false
+        void element.updateComplete?.then(() => {
+          if (element.isConnected) element.open = true
+        })
+      }, 0)
+    }
+    document.addEventListener('pointerdown', pressing, true)
+    element.addEventListener('st-close', closing)
+    return () => {
+      document.removeEventListener('pointerdown', pressing, true)
+      element.removeEventListener('st-close', closing)
+    }
+  }, [open, hostElement])
+
+  if (!open || !ready || typeof document === 'undefined') return null
 
   // Bare mode: a fit-height, non-scrolling popup — the child owns its frame and
   // any internal scroll. Default: a scrolling popup wrapping the Card.
@@ -156,84 +261,76 @@ export function ModalShell({
     margin: align === 'center' && !bare ? 'auto' : `${space[32]} auto auto`,
   } satisfies CSSProperties
 
-  // An Escape something inside the dialog already handled (an inline edit
-  // cancelling, a nested prompt closing) is not a
-  // dismissal of the dialog around it.
-  const onRootOpenChange = (
-    next: boolean,
-    details: { reason: string; event: Event; cancel: () => void }
-  ) => {
-    if (!next && details.reason === 'escape-key' && details.event.defaultPrevented) {
-      details.cancel()
-      return
-    }
-    onOpenChange(next)
-  }
-
-  const portal = (
-    <Dialog.Portal container={container}>
-      <Dialog.Backdrop className="su-backdrop" style={container ? CONTAINED_BACKDROP : undefined} />
-      <Dialog.Popup
-        initialFocus={initialFocus}
-        finalFocus={finalFocus}
+  // The kit's st-dialog drives SU's own <dialog> (`native`): a modal one in
+  // the top layer (scroll locked, the page inert), or, `contained`, one over
+  // its container that keeps focus in it without locking the page.
+  return createPortal(
+    createElement(
+      'st-dialog',
+      {
+        ref: hostRef,
+        native: true,
+        open: true,
+        alert: role === 'alertdialog' || undefined,
+        contained: container ? true : undefined,
+      },
+      container ? <div className="su-backdrop" style={CONTAINED_BACKDROP} /> : null,
+      // Rendered open, so it is there (and readable) at once: the kit makes it
+      // modal in its first update, a microtask later, before anything paints.
+      <dialog
+        ref={setDialog}
+        open
+        className="su-modal"
+        // Said out loud, though a <dialog> is one already: the site's styles,
+        // print sheet and checks find an open dialog by its role.
+        role={role}
+        aria-labelledby={titleId}
+        aria-describedby={description === undefined ? undefined : descriptionId}
         style={container ? CONTAINED_POPUP : popupStyle}
       >
-        {/* The title is said once (r6 F8): the cut-out's visible heading
-            names the popup; only a bare one, which draws its own frame, names
-            it with a hidden one. A description is read only when it says more. */}
-        {bare && !ownTitle && <Dialog.Title className="su-sr-only">{title}</Dialog.Title>}
-        {typeof description === 'string' && (
-          <Dialog.Description className="su-sr-only">{description}</Dialog.Description>
-        )}
-
-        {bare ? (
-          children
-        ) : (
-          // The cut-out head every titled container wears (`TitledBox`): the band in
-          // the dialog's tone, the title on a square paper tab notched into its
-          // foot, the × on the band.
-          <TitledBox
-            title={title}
-            {...(ownTitle ? {} : { titleAs: Dialog.Title })}
-            paint={paint}
-            className="su-modal-panel"
-            body="flush"
-            controls={
-              <span
-                data-ground={paint.color === 'var(--color-paper)' ? 'ink' : undefined}
-                style={CONTROL_SLOT}
-              >
-                <Dialog.Close render={<CloseButton />} />
-              </span>
-            }
-          >
-            {subtitle && (
-              <p className={SUBTITLE_CAPS} style={SUBTITLE}>
-                {subtitle}
-              </p>
+        <DialogPartsContext value={{ titleId, descriptionId, close: () => ask.current(false) }}>
+          <OverlayRootContext value={container ? outerRoot : dialog}>
+            {/* The title is said once (r6 F8): the cut-out's visible heading
+                  names the popup; only a bare one, which draws its own frame, names
+                  it with a hidden one. A description is read only when it says more. */}
+            {bare && !ownTitle && <DialogTitle className="su-sr-only">{title}</DialogTitle>}
+            {typeof description === 'string' && (
+              <DialogDescription className="su-sr-only">{description}</DialogDescription>
             )}
-            {children}
-          </TitledBox>
-        )}
-      </Dialog.Popup>
-    </Dialog.Portal>
-  )
 
-  // The two roots share every part above — AlertDialog re-exports Dialog's
-  // Portal/Popup/Title/Description/Close — so only the root differs.
-  // AlertDialog is always modal; a contained Dialog covers one region of the
-  // page, so it traps focus without locking the page's scroll.
-  return role === 'alertdialog' ? (
-    <AlertDialog.Root open={open} onOpenChange={onRootOpenChange}>
-      {portal}
-    </AlertDialog.Root>
-  ) : (
-    <Dialog.Root
-      open={open}
-      modal={container ? 'trap-focus' : true}
-      onOpenChange={onRootOpenChange}
-    >
-      {portal}
-    </Dialog.Root>
+            {bare ? (
+              children
+            ) : (
+              // The cut-out head every titled container wears (`TitledBox`): the band in
+              // the dialog's tone, the title on a square paper tab notched into its
+              // foot, the × on the band.
+              <TitledBox
+                title={title}
+                {...(ownTitle ? {} : { titleAs: DialogTitle })}
+                paint={paint}
+                className="su-modal-panel"
+                body="flush"
+                controls={
+                  <span
+                    data-ground={paint.color === 'var(--color-paper)' ? 'ink' : undefined}
+                    style={CONTROL_SLOT}
+                  >
+                    <DialogClose render={<CloseButton />} />
+                  </span>
+                }
+              >
+                {subtitle && (
+                  <p className={SUBTITLE_CAPS} style={SUBTITLE}>
+                    {subtitle}
+                  </p>
+                )}
+                {children}
+              </TitledBox>
+            )}
+          </OverlayRootContext>
+        </DialogPartsContext>
+      </dialog>
+    ),
+    container?.current ?? document.body
   )
 }

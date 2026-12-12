@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from 'bun:test'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { ModalShell } from '../ModalShell'
 
 describe('ModalShell', () => {
@@ -130,13 +130,13 @@ describe('ModalShell', () => {
     expect(screen.getByRole('alertdialog').style.maxWidth).toBe('48rem')
   })
 
-  test('the popup takes no width class', () => {
+  test('the popup takes no width class: its width is a style', () => {
     render(
       <ModalShell open={true} onOpenChange={() => {}} title="Width">
         <p>Content</p>
       </ModalShell>
     )
-    expect(screen.getByRole('dialog').className).toBe('')
+    expect(screen.getByRole('dialog').className).toBe('su-modal')
   })
 
   test('the danger band declares an ink ground for its ×; the pilot band does not (K1)', () => {
@@ -154,5 +154,52 @@ describe('ModalShell', () => {
       </ModalShell>
     )
     expect(screen.getByRole('button', { name: 'Close' }).closest('[data-ground]')).toBeNull()
+  })
+
+  test('a backdrop press that closes a menu opened inside it leaves the dialog open', async () => {
+    const changes: boolean[] = []
+    const { rerender } = render(
+      <ModalShell open onOpenChange={(open) => changes.push(open)} title="With a menu">
+        <div role="menu">Menu</div>
+      </ModalShell>
+    )
+    await act(async () => {})
+    const host = document.querySelector('st-dialog') as HTMLElement
+    const backdrop = () => {
+      fireEvent.pointerDown(document.body)
+      host.dispatchEvent(new CustomEvent('st-close', { detail: { reason: 'backdrop' } }))
+    }
+    backdrop()
+    expect(changes).toEqual([])
+    // An Escape still closes it.
+    host.dispatchEvent(new CustomEvent('st-close', { detail: { reason: 'escape' } }))
+    expect(changes).toEqual([false])
+    // With no menu open, the backdrop closes it.
+    rerender(
+      <ModalShell open onOpenChange={(open) => changes.push(open)} title="With a menu">
+        <p>No menu</p>
+      </ModalShell>
+    )
+    backdrop()
+    expect(changes).toEqual([false, false])
+  })
+
+  test('a dialog the browser shut while its owner keeps it open comes back', async () => {
+    const changes: boolean[] = []
+    render(
+      <ModalShell open onOpenChange={(open) => changes.push(open)} title="Kept">
+        <p>Body</p>
+      </ModalShell>
+    )
+    await act(async () => {})
+    const dialog = document.querySelector('st-dialog > dialog') as HTMLDialogElement
+    expect(dialog.open).toBe(true)
+    // A close request the browser does not let anyone cancel.
+    await act(async () => {
+      dialog.close()
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    })
+    expect(changes).toEqual([false])
+    expect(dialog.open).toBe(true)
   })
 })

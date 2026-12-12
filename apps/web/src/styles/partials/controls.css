@@ -140,17 +140,32 @@
 
 /* ══ Overlays ═══════════════════════════════════════════════════════════════
  *
- * Every overlay but PopoverPanel (the kit's st-popover) is a Base UI part
- * (Dialog, Drawer); these are the classes they share.
+ * PopoverPanel (st-popover) and ModalShell (st-dialog) are the kit's; the
+ * drawers are Base UI parts (Dialog, Drawer); these are the classes they share.
  */
 
-/* The one scrim, behind every modal: ModalShell, EntityDetailDialog, NavDrawer
-   and srd's MobileSearchDialog. Fixed to the viewport; a ModalShell portalled
-   into a `container` sets `position: absolute` on it, so it covers that box. */
+/* The one scrim, behind NavDrawer and srd's MobileSearchDialog (a modal
+   ModalShell's is its <dialog>'s `::backdrop`, below). Fixed to the viewport;
+   a ModalShell portalled into a `container` draws one with `position:
+   absolute`, so it covers that box. */
 .su-backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--z-overlay);
+  background-color: var(--color-ink-85);
+}
+
+/* ModalShell's own <dialog>, which the kit's st-dialog opens (`native`): none
+   of the browser's dialog look (its frame, padding, Canvas colours), so the
+   popup is the box ModalShell's style draws; a modal one's scrim is
+   `::backdrop`, the same ink as `.su-backdrop`. */
+.su-modal {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background-color: transparent;
+}
+.su-modal::backdrop {
   background-color: var(--color-ink-85);
 }
 
