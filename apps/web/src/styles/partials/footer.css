@@ -88,8 +88,9 @@
   }
 
   /* Short columns of two, level with the licence's first line: however many
-     pages there are (six with Install app), they take two lines, so the
-     stamps under them stay within the licence's height (Jrvs). */
+     pages there are (six with Install app), they take two lines, so under a
+     fine pointer the stamps beneath stay within the licence's height (Jrvs);
+     a coarse pointer's 44px targets make the end a little taller. */
   .su-footer__links {
     column-gap: var(--space-32);
     display: grid;
@@ -194,6 +195,9 @@
   font-size: var(--text-chip);
   line-height: 1.5;
   margin: 0;
+  /* Beside the licence its column is as wide as its widest link: opened, the
+     line wraps rather than widening the column past this. */
+  max-inline-size: 16rem;
 }
 
 /* A show page's citation, on one line before the licence, in the card

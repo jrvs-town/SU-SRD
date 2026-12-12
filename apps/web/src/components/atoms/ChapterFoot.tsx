@@ -4,7 +4,7 @@ import { Speckle } from './Speckle'
 /**
  * ChapterFoot — the band across the foot of a Workshop Manual page (ruleset,
  * "The source" 2): the site `Footer`'s one band, where every page of both
- * tools ends, a row of two ends: `start` (an entity page's citation, then the
+ * tools ends: the page's source (`cite`) over a row of two ends, `start` (the
  * licence) and `end` (the site's own links and the mark).
  *
  * It wears the Union bar's chrome (K13): its ground, foreground and grain are
