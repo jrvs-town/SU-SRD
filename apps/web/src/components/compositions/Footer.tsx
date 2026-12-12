@@ -213,10 +213,10 @@ function useStampElements(marks: { current: HTMLElement | null }) {
 }
 
 /**
- * The row's end: Rolls by RANDSUM (`@randsum/ui`) and then the JRVS.works stamp
- * (`@srdtown/ui`), the marks every JRVS.works site that rolls dice carries,
- * then the "Powered by Salvage" mark. The stamps are shorter than the mark, so
- * the row is as tall as it was without them (`footer.css`). Each is a web
+ * Under the site links: Rolls by RANDSUM (`@randsum/ui`) and then the
+ * JRVS.works stamp (`@srdtown/ui`), the marks every JRVS.works site that rolls
+ * dice carries, then the "Powered by Salvage" mark. The stamps are shorter
+ * than the mark, so their line is the mark's height (`footer.css`). Each is a web
  * component in the band's text colour. A reference page's build fills their
  * shadow roots in (`astro/lib/stamps.ts`), so they show with no script; the
  * app defines them as the footer nears the window (`useStampElements`).

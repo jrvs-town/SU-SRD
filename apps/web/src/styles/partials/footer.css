@@ -103,6 +103,12 @@
     align-self: end;
     justify-self: end;
   }
+
+  /* Beside the licence the links' column is as wide as its widest link:
+     opened, the iOS install line wraps rather than widening it past this. */
+  .su-footer__install-how p {
+    max-inline-size: 16rem;
+  }
 }
 
 /* Chrome, not prose: the band's own text colour (ink, or paper on a dark band), underlined. */
@@ -161,6 +167,14 @@
   text-underline-offset: 3px;
 }
 
+/* A line tall beside the licence, as the links are (`.su-footer__link`). */
+@media (width >= 48rem) and (pointer: fine) {
+  .su-footer__install st-button > .su-btn {
+    height: auto;
+    min-height: 24px;
+  }
+}
+
 @media (hover: hover) {
   .su-footer__install st-button > .su-btn:hover:not(:disabled) {
     background-color: transparent;
@@ -195,9 +209,6 @@
   font-size: var(--text-chip);
   line-height: 1.5;
   margin: 0;
-  /* Beside the licence its column is as wide as its widest link: opened, the
-     line wraps rather than widening the column past this. */
-  max-inline-size: 16rem;
 }
 
 /* A show page's citation, on one line before the licence, in the card
@@ -239,10 +250,10 @@
   width: 40px;
 }
 
-/* The row's end (`Marks`): the family's stamps, then the mark, on one line.
- * The stamps are 24px tall to the mark's 40px, so the row keeps the height it
- * had with the mark alone, at every width. Their ink is the band's text
- * colour (both draw in currentColor). */
+/* Under the site links (`Marks`): the family's stamps, then the mark, on one
+ * line. The stamps are 24px tall to the mark's 40px, so the line is the
+ * mark's height at every width. Their ink is the band's text colour (both
+ * draw in currentColor). */
 .su-footer__marks {
   align-items: center;
   display: flex;
