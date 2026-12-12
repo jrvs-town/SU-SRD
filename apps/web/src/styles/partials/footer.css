@@ -6,8 +6,7 @@
 /* ══ The Footer ════════════════════════════════════════════════════════════ */
 /*
  * The Footer (`compositions/Footer.tsx`): both tools' page foot band. Its first
- * row is the site's map, a column an area of the Union bar and one for the
- * site's own pages; under a paper hairline, the licence row: the fan-project
+ * row is the site's own pages, one wrapping line of links; under a paper hairline, the licence row: the fan-project
  * line and the licence at the start, the mark at the end. The row wraps
  * (`.su-chapter-foot__row`), so a phone stacks the licence over the mark.
  */
@@ -61,6 +60,13 @@
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+/* A phone keeps the row to as few lines as it can (the home fits one screen). */
+@media not (width >= 40rem) {
+  .su-footer__links {
+    column-gap: var(--space-16);
+  }
 }
 
 /* Chrome, not prose: the band's own text colour (ink, or paper on a dark band), underlined. */
